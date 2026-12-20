@@ -1,0 +1,331 @@
+/* Desktop surfaces share the same palette as the native title bar and app icon.
+   User appearance overrides are inline on .desktop-shell and take precedence. */
+.desktop-shell {
+  display: flex;
+  flex-direction: column;
+  --chrome: #1f2020;
+  --sidebar: #1b1d1f;
+  --bg: #151719;
+  --surface: #202326;
+  --control: #272b2e;
+  --text: #f1f4f4;
+  --subtle: #bac2c4;
+  --muted: #979fa3;
+  --line: #e2f2ff17;
+  --strong-line: #d5ebf535;
+  --hover: #d3f4ff0e;
+  --selection: #d3f4ff17;
+  --accent: var(--desktop-accent, #8ce2c1);
+  --action: var(--desktop-accent, #91e2c4);
+  --on-action: #0d3127;
+  --rail: 70px;
+  --panel: clamp(214px, 18vw, 256px);
+  --tint: color-mix(in srgb, var(--accent) 12%, transparent);
+  --workspace-tint: var(--tint);
+  --workspace-tint-soft: color-mix(in srgb, var(--accent) 6%, transparent);
+  --workspace-border: color-mix(in srgb, var(--accent) 30%, var(--line));
+  --shadow-card: 0 1px 3px #00000010;
+  --shadow-elevated: 0 8px 30px #00000026, 0 2px 6px #0000000a;
+  --shadow-modal: 0 20px 70px #0005;
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--accent);
+}
+.desktop-shell[data-color-scheme="light"] {
+  --chrome: #f2f3f2;
+  --sidebar: #f6f7f8;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --control: #eef1f3;
+  --text: #202529;
+  --subtle: #4d5962;
+  --muted: #646f78;
+  --line: #18324a1a;
+  --strong-line: #18324a30;
+  --hover: #1430450a;
+  --selection: #14304510;
+  --accent: var(--desktop-accent, #08765b);
+  --action: var(--desktop-accent, #08765b);
+  --on-action: white;
+  --tint: color-mix(in srgb, var(--accent) 9%, transparent);
+  --shadow-card: 0 1px 3px #11293008;
+  --shadow-elevated: 0 6px 22px #142a380e, 0 2px 6px #142a3808;
+  --shadow-modal: 0 18px 60px #10243122;
+}
+.desktop-shell ::-webkit-scrollbar-thumb { background-color: var(--strong-line); }
+.desktop-shell ::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
+.desktop-shell .desktop-titlebar { flex-shrink: 0; gap: 10px; padding-left: 15px; }
+.relay-wordmark {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -.15px;
+  white-space: nowrap;
+  color: var(--text);
+}
+.desktop-history { margin-left: 7px; padding-left: 10px; border-left: 1px solid var(--strong-line); gap: 0; }
+.desktop-menu { gap: 0; }
+.desktop-shell .workspace-command-trigger {
+  gap: 8px;
+  justify-content: flex-start;
+  border: 1px solid var(--line);
+  background: var(--sidebar);
+  min-width: 0;
+  width: clamp(185px, 24vw, 360px);
+  height: 27px;
+  padding-inline: 10px 5px;
+  margin-left: auto;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.workspace-command-trigger span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.workspace-command-trigger kbd {
+  font: 500 11px/1.4 "Segoe UI", sans-serif;
+  color: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 5px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.desktop-shell .workspace-focus-toggle { white-space: nowrap; font-size: 12px; gap: 6px; }
+.desktop-shell .workspace-focus-toggle[aria-pressed="true"] { background: var(--tint); color: var(--accent); }
+
+.desktop-shell .agent-shell {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: var(--rail) var(--panel) minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+}
+.desktop-shell:is(.workspace-focus,.sidebar-hidden) .agent-shell { grid-template-columns: var(--rail) 0 minmax(0,1fr); }
+.desktop-shell:is(.workspace-focus,.sidebar-hidden) .agent-sidebar { visibility: hidden; width: 0; padding: 0; }
+.desktop-shell.mission-workspace .agent-shell,
+.desktop-shell.mission-workspace.workspace-focus .agent-shell { grid-template-columns: var(--rail) minmax(0,1fr); }
+.desktop-shell .agent-shell > .agent-rail {
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  padding: 12px 5px 6px;
+  gap: 4px;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.desktop-shell .agent-rail > button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 54px;
+  background: transparent;
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--subtle);
+  border-radius: 10px;
+  gap: 5px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.desktop-shell .agent-rail button span:not(.task-count) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.desktop-shell .agent-rail button svg { stroke-width: 1.75; }
+.desktop-shell .agent-rail button:hover { color: var(--text); background: var(--hover); }
+.desktop-shell .agent-rail button.active,
+.desktop-shell .agent-rail button.active:hover {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 650;
+}
+.desktop-shell .agent-rail button.active svg { stroke-width: 2; }
+.rail-rule { width: 30px; border-top: 1px solid var(--line); margin-block: 5px; }
+.desktop-shell .agent-rail :is(.task-count,.inbox-trigger small) {
+  top: 1px;
+  right: 3px;
+  background: var(--action);
+  color: var(--on-action);
+  line-height: 15px;
+}
+.desktop-shell .agent-dot { flex: none; width: 6px; height: 6px; }
+.desktop-shell .agent-sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  padding: 0 12px;
+}
+.desktop-shell .agent-brand { height: 58px; padding: 0 4px; }
+.desktop-shell .desktop-product { font-weight: 650; font-size: 17px; gap: 6px; }
+.desktop-shell .desktop-product svg { color: var(--muted); }
+.desktop-shell .agent-brand > div { gap: 2px; }
+.desktop-shell .agent-sidebar .agent-new {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--on-action);
+  background: var(--action);
+  height: 36px;
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 6px 12px;
+  margin: 0 0 10px;
+}
+.desktop-shell .agent-new .new-chat-plus { color: inherit; margin-left: auto; opacity: .75; }
+.desktop-shell .agent-sidebar .agent-new:hover { background: color-mix(in srgb, var(--action) 90%, var(--text)); }
+.relay-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 8px;
+  color: var(--muted);
+}
+.relay-search:focus-within { border-color: var(--accent); }
+.desktop-shell .relay-search .agent-search {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  height: 32px;
+  outline: none;
+  color: var(--text);
+}
+.desktop-shell .agent-section-label { margin: 16px 4px 6px; padding: 0; color: var(--muted); font-size: 12px; }
+.desktop-shell .agent-project summary { gap: 6px; min-height: 34px; color: var(--subtle); }
+.desktop-shell .agent-project.current-project summary { color: var(--text); }
+.desktop-shell .agent-project { margin-bottom: 2px; }
+.desktop-shell .agent-sidebar .agent-thread { font-size: 13px; padding-block: 6px; color: var(--subtle); }
+.desktop-shell .agent-sidebar .agent-thread.selected {
+  color: var(--accent);
+  background: var(--tint);
+  box-shadow: none;
+  border-radius: 7px;
+  font-weight: 550;
+}
+.desktop-shell .agent-sidebar .agent-account { background: transparent; border-top: 1px solid var(--line); border-radius: 0; margin: 5px 0; }
+.desktop-shell .agent-sidebar .agent-account:hover { background: var(--hover); border-radius: 8px; }
+.desktop-shell .agent-sidebar .agent-avatar { background: var(--tint); color: var(--accent); }
+.desktop-shell .agent-sidebar :is(.agent-sidebar-link, .agent-account) { padding-inline: 9px; }
+.desktop-shell .modal-shade .modal { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 16px; }
+.desktop-shell .workspace-command-results button[aria-selected="true"] { background: var(--tint); }
+
+@media (min-width: 821px) {
+  .desktop-shell:lang(en) { --rail: 78px; }
+  .desktop-shell:lang(ja) { --rail: 96px; }
+}
+@media (max-width: 1060px) {
+  .desktop-shell .desktop-menu { display: none; }
+  .desktop-shell { --panel: 204px; }
+}
+@media (max-width: 820px) {
+  .desktop-shell { --panel: 184px; --rail: 54px; }
+  .desktop-shell .workspace-command-trigger { width: auto; padding-inline: 6px; }
+  .desktop-shell .workspace-command-trigger span { display: none; }
+  .desktop-shell .agent-rail button span:not(.task-count) { display: none; }
+}
+@media (max-height: 655px) {
+  .desktop-shell .agent-rail > button { height: 46px; gap: 2px; }
+}
+@media (max-height: 540px) {
+  .desktop-shell .agent-rail > button { height: 37px; }
+  .desktop-shell .agent-rail button span:not(.task-count) { display: none; }
+}
+@media (max-width: 660px) {
+  .relay-wordmark { font-size: 0; gap: 0; }
+  .desktop-shell .workspace-command-trigger kbd { display: none; }
+}
+
+/* Tasks: limit action groups to the selection they operate on. */
+.desktop-shell .task-center-shell {
+  container-type: inline-size;
+  padding: 0 clamp(18px,3vw,48px);
+}
+.desktop-shell .task-center-shell > .task-center-selector {
+  padding: 16px 0 8px;
+  display: flex;
+  max-width: 1160px;
+  border-bottom: 1px solid var(--line);
+}
+.desktop-shell .task-center-shell > .task-center {
+  align-content: start;
+  max-width: 1160px;
+  height: auto;
+  grid-template-columns: minmax(0,1fr);
+  gap: 14px;
+  padding: 22px 0 30px;
+  overflow: visible;
+}
+.desktop-shell .windows-task-center > .wt-hero-header { margin: 0 0 4px; align-items: center; }
+.desktop-shell .windows-task-center > .wt-hero-header > div { flex: 0 1 auto; }
+.desktop-shell .windows-task-center .tw-header-actions { gap: 6px; }
+.desktop-shell .windows-task-center .tw-header-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--subtle);
+  border-color: transparent;
+  background: transparent;
+}
+.desktop-shell .task-center button.tw-primary, .desktop-shell .agent-shell .primary {
+  background: var(--action);
+  color: var(--on-action);
+  border-color: transparent;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.desktop-shell .task-center button.tw-primary:hover:not(:disabled), .desktop-shell .agent-shell .primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--action) 88%, var(--text));
+  color: var(--on-action);
+}
+.desktop-shell .windows-task-center > .wt-saved-views { margin: 0; }
+.desktop-shell .windows-task-center > .dispatch-controls {
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--sidebar);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.desktop-shell .windows-task-center > .dispatch-controls p { margin: 4px 0 0; font-size: 12px; }
+.desktop-shell .windows-task-center > .dispatch-controls button { flex: none; }
+.desktop-shell .windows-task-center > .task-summary { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.desktop-shell .windows-task-center .task-summary button {
+  flex: 0 1 auto;
+  padding: 8px 12px;
+  border: 0;
+  color: var(--subtle);
+  background: transparent;
+  border-radius: 8px;
+  gap: 6px;
+}
+.desktop-shell .windows-task-center .task-summary button[aria-pressed="true"] {
+  outline: none;
+  color: var(--accent);
+  background: var(--tint);
+  box-shadow: none;
+}
+.desktop-shell .windows-task-center .task-summary button:focus-visible { outline: 2px solid var(--accent); }
+.desktop-shell .windows-task-center .task-summary strong { order: 1; font-weight: 600; }
+.desktop-shell .windows-task-center :is(.wt-advanced-filters, .task-filters, .wt-task-pager, .queue-actions) { margin: 0; }
+.desktop-shell .windows-task-center .wt-advanced-filters details { background: transparent; border: none; }
+.desktop-shell .windows-task-center .wt-advanced-filters summary { padding: 3px 2px; }
+.desktop-shell .windows-task-center > .queue-actions[data-results="0"][data-selection="0"],
+.desktop-shell .windows-task-center > .queue-actions[data-selection="0"] > button:disabled:not(:focus),
+.desktop-shell .windows-task-center > .task-list:empty { display: none; }
+.desktop-shell .windows-task-center .task-list > article { background: var(--sidebar); border-radius: 10px; box-shadow: none; }
+.desktop-shell .windows-task-center .task-list > article:has(input:checked) { border-color: var(--accent); background: var(--workspace-tint-soft); }
+.task-no-results { display: grid; justify-items: center; gap: 10px; color: var(--muted); padding: 30px 12px; }
+.task-no-results p { margin: 0; }
+.desktop-shell .task-no-results button { color: var(--accent); background: var(--tint); padding: 8px 12px; }
+@container (max-width: 740px) {
+  .desktop-shell .windows-task-center > .wt-hero-header { gap: 10px; }
+  .desktop-shell .windows-task-center .tw-header-actions { flex-wrap: wrap; }
+  .desktop-shell .windows-task-center .task-summary button { padding: 7px; }
+}

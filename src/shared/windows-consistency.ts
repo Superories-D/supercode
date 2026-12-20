@@ -1,0 +1,17 @@
+import { z } from "zod";
+import { windowsWorkLocationSchema } from "./windows-workviews";
+const id = z.string().uuid(), digest = z.string().regex(/^[a-f0-9]{64}$/), time = z.number().finite().nonnegative();
+export interface ConsistencyReference { from: string; to: { domain: string; key: string }; required: boolean; projectId?: string; location?: z.infer<typeof windowsWorkLocationSchema>; label: string; }
+export interface ConsistencyObservation { records: string[]; references: ConsistencyReference[]; issues?: string[]; revision?: number; }
+export interface ConsistencySource { id: string; label: string; read: () => Promise<ConsistencyObservation>; }
+export interface ConsistencyLedger { id: string; label: string; file: string; backup: string; maxBytes: number; repairAllowed?: boolean; validate: (value: unknown) => { revision: number; records: number }; }
+export interface ConsistencyIssue { id: string; source: string; severity: "blocked" | "attention"; code: "unavailable" | "changed" | "missing-reference" | "unknown-reference" | "domain" | "ledger"; message: string; label?: string; detail?: string; projectId?: string; from?: string; to?: string; location?: z.infer<typeof windowsWorkLocationSchema>; }
+export interface ConsistencyLedgerView { id: string; label: string; file: string; state: "valid" | "missing" | "invalid"; sha256?: string; bytes?: number; revision?: number; records?: number; issue?: string; backup: { state: "valid" | "missing" | "invalid"; sha256?: string; bytes?: number; revision?: number; records?: number; issue?: string }; repairable: boolean; }
+export interface ConsistencyReport { id: string; checkedAt: number; fingerprint: string; complete: boolean; consistent: boolean; sources: { id: string; label: string; records: number; references: number; revision?: number; stable: boolean; issue?: string }[]; issues: ConsistencyIssue[]; ledgers: ConsistencyLedgerView[]; }
+export const consistencyRepairSchema = z.object({ id, requestId: id, fingerprint: digest, domain: z.string().max(80), target: z.string().max(200), observedPrimary: digest.optional(), candidateSha256: digest, candidateBytes: z.number().int().nonnegative().max(64 * 1024 * 1024), candidateRevision: z.number().int().nonnegative(), candidateRecords: z.number().int().nonnegative(), state: z.enum(["staged", "applying", "applied", "blocked", "cancelled"]), createdAt: time, finishedAt: time.optional(), note: z.string().trim().min(1).max(4000), issue: z.string().max(2000).optional() }).strict();
+export type ConsistencyRepair = z.infer<typeof consistencyRepairSchema>;
+export const consistencyStateSchema = z.object({ version: z.literal(1), revision: z.number().int().nonnegative(), repairs: z.array(consistencyRepairSchema).max(100), receipts: z.array(z.object({ requestId: id, fingerprint: digest, repairId: id }).strict()).max(400) }).strict();
+export type ConsistencyState = z.infer<typeof consistencyStateSchema>;
+export interface ConsistencyRepairPreview { id: string; expiresAt: number; domain: string; label: string; fingerprint: string; observedPrimary?: string; candidateSha256: string; candidateBytes: number; candidateRevision: number; candidateRecords: number; }
+export const consistencyStageInputSchema = z.object({ requestId: id, expectedRevision: z.number().int().nonnegative(), previewId: id, fingerprint: digest, note: z.string().trim().min(1).max(4000) }).strict();
+export type ConsistencyStageInput = z.infer<typeof consistencyStageInputSchema>;

@@ -1,0 +1,495 @@
+.desktop-shell .modal:has(.windows-verification) {
+  width: min(1060px, calc(100vw - 48px));
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.windows-verification {
+  --wv-card-bg: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  --wv-input-bg: color-mix(in srgb, var(--bg) 72%, var(--control));
+  --wv-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.5);
+  --verification-success: #85c7a0;
+  --verification-warning: #d9ae6d;
+  --verification-danger: #f19b9b;
+  --wv-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%239898a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--wv-card-bg);
+  box-shadow: var(--wv-shadow);
+  color: var(--text);
+}
+
+.desktop-shell[data-color-scheme="light"] .windows-verification {
+  --wv-card-bg: color-mix(in srgb, var(--surface) 92%, #ffffff);
+  --wv-input-bg: color-mix(in srgb, var(--bg) 82%, var(--chrome));
+  --wv-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 6px 20px -14px rgba(15, 23, 42, 0.12);
+  --verification-success: #246e45;
+  --verification-warning: #8a5a1b;
+  --verification-danger: #b74242;
+  --wv-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%235a5a66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.windows-verification > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.windows-verification h3,
+.windows-verification h4,
+.windows-verification h5 {
+  margin: 0 0 6px;
+  font-weight: 650;
+}
+
+.windows-verification p {
+  margin: 5px 0;
+  line-height: 1.55;
+}
+
+.windows-verification small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--subtle);
+}
+
+.windows-verification button,
+.windows-verification input,
+.windows-verification select,
+.windows-verification textarea {
+  font: inherit;
+}
+
+.windows-verification button {
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.windows-verification button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.windows-verification button.primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent));
+  border-color: color-mix(in srgb, var(--accent) 78%, #000000);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.windows-verification button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.windows-verification :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.verification-form {
+  display: grid;
+  gap: 12px;
+}
+
+.verification-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.verification-fields label:nth-child(2),
+.verification-fields label:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.windows-verification label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--subtle);
+}
+
+.windows-verification input,
+.windows-verification select,
+.windows-verification textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--wv-input-bg);
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.windows-verification select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: var(--wv-chevron);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.windows-verification textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.windows-verification input[readonly] {
+  opacity: 0.8;
+}
+
+.verification-recipe-picker {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.verification-recipe-picker label {
+  flex: 1;
+  min-width: 180px;
+}
+
+.verification-form fieldset {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+}
+
+.verification-form legend {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.verification-form fieldset > p {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.verification-argument {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.verification-argument label {
+  flex: 1;
+}
+
+.verification-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.verification-actions > span {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.verification-command,
+.verification-evidence,
+.verification-repair {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: color-mix(in srgb, var(--surface) 74%, var(--bg));
+  min-width: 0;
+}
+
+.verification-command dl,
+.verification-facts {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 7px 14px;
+  margin: 0;
+}
+
+.windows-verification dt {
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+.windows-verification dd {
+  margin: 0;
+  font-size: 12.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.windows-verification code {
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  overflow-wrap: anywhere;
+  font-size: 11.5px;
+}
+
+.windows-verification pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-height: 360px;
+  overflow: auto;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--wv-input-bg);
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 12px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.verification-command pre {
+  max-height: 180px;
+}
+
+.verification-status {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.verification-status strong {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 75%, var(--surface));
+}
+
+.verification-status[data-state="passed"] strong {
+  color: var(--verification-success);
+  border-color: color-mix(in srgb, var(--verification-success) 44%, var(--line));
+}
+
+.verification-status[data-state="failed"] strong,
+.verification-status[data-state="recoveryRequired"] strong {
+  color: var(--verification-danger);
+  border-color: color-mix(in srgb, var(--verification-danger) 44%, var(--line));
+}
+
+.verification-streams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.verification-streams > section {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.verification-streams pre {
+  min-height: 84px;
+}
+
+.verification-streams h5 {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.windows-verification details {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.windows-verification summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+
+.verification-digest {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.verification-error,
+.verification-warning,
+.verification-notice,
+.verification-freshness {
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+.verification-error {
+  color: var(--verification-danger);
+  border-color: color-mix(in srgb, var(--verification-danger) 42%, var(--line));
+  background: color-mix(in srgb, var(--verification-danger) 8%, var(--wv-card-bg));
+}
+
+.verification-warning {
+  color: var(--verification-warning);
+  border-color: color-mix(in srgb, var(--verification-warning) 42%, var(--line));
+}
+
+.verification-notice {
+  color: var(--verification-success);
+  border-color: color-mix(in srgb, var(--verification-success) 42%, var(--line));
+}
+
+.verification-freshness {
+  display: grid;
+  gap: 6px;
+}
+
+.verification-freshness[data-current="false"] {
+  color: var(--verification-warning);
+}
+
+.verification-export-notice {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.verification-history ul {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  margin: 8px 0;
+}
+
+.verification-history li {
+  min-width: 0;
+}
+
+.verification-history li button {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) auto auto;
+  text-align: left;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+}
+
+.verification-history button[aria-pressed="true"] {
+  border-color: var(--workspace-border, var(--accent));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 10%, var(--surface)));
+}
+
+.verification-history strong {
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.verification-history span,
+.verification-history em {
+  font-size: 12px;
+}
+
+.verification-history em {
+  color: var(--verification-danger);
+}
+
+.verification-repair textarea {
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .windows-verification {
+    padding: 14px;
+  }
+
+  .verification-fields,
+  .verification-streams {
+    grid-template-columns: 1fr;
+  }
+
+  .verification-command dl,
+  .verification-facts {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .verification-command dd,
+  .verification-facts dd {
+    margin-bottom: 8px;
+  }
+
+  .verification-history li button {
+    grid-template-columns: 1fr;
+  }
+
+  .verification-history li button small {
+    font-size: 11px;
+  }
+}
+
+.desktop-shell.reduce-motion .windows-verification button {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windows-verification button {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .windows-verification button,
+  .verification-command,
+  .verification-evidence,
+  .verification-history button[aria-pressed="true"] {
+    border-color: ButtonText;
+  }
+
+  .windows-verification select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 10px;
+  }
+
+  .windows-verification button.primary {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .verification-error,
+  .verification-warning {
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,20 @@
+:root {
+  color-scheme: dark;
+  --chrome: #0b0e14;
+  --sidebar: #0f131b;
+  --bg: #131822;
+  --surface: #181e29;
+  --control: #1e2533;
+  --line: rgba(255, 255, 255, 0.08);
+  --strong-line: rgba(255, 255, 255, 0.16);
+  --text: #eef2f8;
+  --subtle: #97a3b6;
+  --muted: #697588;
+  --accent: var(--desktop-accent, #5b9dff);
+  --hover: rgba(255, 255, 255, 0.045);
+  --selection: rgba(255, 255, 255, 0.08);
+  --surface-hairline: rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 8px 24px -6px rgba(2, 6, 17, 0.42), 0 2px 6px -1px rgba(2, 6, 17, 0.28);
+  --shadow-elevated: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 44px -10px rgba(2, 6, 17, 0.56), 0 4px 14px -2px rgba(2, 6, 17, 0.36);
+  --shadow-modal: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 28px 72px -12px rgba(2, 6, 17, 0.72), 0 8px 24px -4px rgba(2, 6, 17, 0.48);
+}

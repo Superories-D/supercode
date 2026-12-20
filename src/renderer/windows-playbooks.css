@@ -1,0 +1,538 @@
+.windows-playbooks {
+  --wpb-card-bg: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  --wpb-input-bg: color-mix(in srgb, var(--bg) 72%, var(--control));
+  --wpb-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.5);
+  --wpb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%239898a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  padding: 22px 24px;
+  max-width: 1440px;
+  margin: auto;
+  color: var(--text);
+  min-width: 0;
+}
+
+.desktop-shell[data-color-scheme="light"] .windows-playbooks,
+.desktop-shell[data-color-scheme="light"] .wpb-dialog {
+  --wpb-card-bg: color-mix(in srgb, var(--surface) 92%, #ffffff);
+  --wpb-input-bg: color-mix(in srgb, var(--bg) 82%, var(--chrome));
+  --wpb-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 6px 20px -14px rgba(15, 23, 42, 0.12);
+  --wpb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%235a5a66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.wpb-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wpb-heading > div:first-child > p,
+.wpb-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.wpb-heading h2 {
+  font-size: 20px;
+  font-weight: 650;
+  margin: 0 0 8px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.wpb-heading span {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--subtle);
+}
+
+.wpb-heading > div:last-child {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.windows-playbooks button,
+.wpb-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  color: var(--text);
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.windows-playbooks button:hover:not(:disabled),
+.wpb-dialog button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.windows-playbooks button:disabled,
+.wpb-dialog button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.windows-playbooks .wpb-primary,
+.wpb-dialog .wpb-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent));
+  border-color: color-mix(in srgb, var(--accent) 78%, #000000);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.windows-playbooks input:not([type="checkbox"]),
+.windows-playbooks select,
+.wpb-dialog input:not([type="checkbox"]),
+.wpb-dialog textarea,
+.wpb-dialog select {
+  background: var(--wpb-input-bg, color-mix(in srgb, var(--bg) 72%, var(--control)));
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font: inherit;
+  min-width: 0;
+  font-size: 12.5px;
+}
+
+.windows-playbooks select,
+.wpb-dialog select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: var(--wpb-chevron, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%239898a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"));
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.wpb-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.wpb-toolbar > input {
+  flex: 1 1 220px;
+}
+
+.wpb-toolbar > label {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.wpb-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.78fr) minmax(0, 1.7fr);
+  gap: 18px;
+}
+
+.wpb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wpb-list > button {
+  position: relative;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 13px 14px;
+  gap: 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+
+.wpb-list > button > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.wpb-list strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.wpb-list span {
+  font-size: 11.5px;
+  color: var(--subtle);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wpb-list small {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.wpb-list > button[data-selected="true"] {
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 44%, var(--line)));
+  background: var(--wpb-card-bg);
+  box-shadow: var(--wpb-shadow);
+}
+
+.wpb-list > button[data-selected="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.wpb-detail {
+  padding: 20px;
+  background: var(--wpb-card-bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--wpb-shadow);
+  align-self: start;
+}
+
+.wpb-detail > header {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wpb-detail h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.wpb-detail > p {
+  font-size: 12.5px;
+  color: var(--subtle);
+  line-height: 1.65;
+}
+
+.wpb-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.wpb-actions button {
+  font-size: 12px;
+}
+
+.wpb-definition {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 65%, var(--bg));
+  font-size: 12.5px;
+}
+
+.wpb-definition > p {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+}
+
+.wpb-definition ol {
+  margin: 14px 0;
+  padding-left: 20px;
+}
+
+.wpb-definition li {
+  padding: 6px 0;
+}
+
+.wpb-definition li small {
+  display: block;
+  color: var(--subtle);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.wpb-definition > code {
+  display: block;
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  color: var(--subtle);
+}
+
+.wpb-parameters {
+  margin-top: 18px;
+}
+
+.wpb-parameters h4 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.wpb-parameters > p {
+  font-size: 12px;
+  color: var(--subtle);
+  line-height: 1.6;
+}
+
+.wpb-parameters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.wpb-parameters label small {
+  color: var(--subtle);
+  font-size: 11px;
+}
+
+.wpb-empty {
+  padding: 36px 22px;
+  text-align: center;
+  color: var(--subtle);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+.wpb-empty svg {
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.wpb-empty h3 {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.wpb-empty p {
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.wpb-error {
+  padding: 12px 14px;
+  background: color-mix(in srgb, #ef4444 10%, var(--wpb-card-bg));
+  border: 1px solid color-mix(in srgb, #ef4444 42%, var(--line));
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.wpb-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #22c55e 40%, var(--line));
+  border-left: 3px solid #22c55e;
+  font-size: 12.5px;
+  background: color-mix(in srgb, #22c55e 9%, var(--wpb-card-bg));
+}
+
+.wpb-pending {
+  border: 1px solid color-mix(in srgb, #f59e0b 44%, var(--line));
+  background: color-mix(in srgb, #f59e0b 8%, var(--wpb-card-bg));
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.wpb-pending h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-top: 0;
+}
+
+.wpb-pending article {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wpb-pending article p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--subtle);
+}
+
+.wpb-pending strong {
+  font-size: 12.5px;
+}
+
+.wpb-dialog select {
+  width: 100%;
+}
+
+.wpb-dialog fieldset {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.wpb-parameter-editor label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.wpb-parameter-editor .wpb-inline {
+  flex-direction: row;
+  align-items: center;
+}
+
+.wpb-muted {
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.wpb-full-preview {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 12.5px;
+  margin: 16px 0;
+  background: color-mix(in srgb, var(--surface) 75%, var(--bg));
+}
+
+.wpb-full-preview h3 {
+  font-size: 17px;
+  margin-top: 0;
+}
+
+.wpb-full-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 12px;
+  padding: 12px;
+  background: var(--wpb-input-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.wpb-full-preview li,
+.wpb-full-preview p {
+  line-height: 1.65;
+}
+
+.wpb-full-preview details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.wpb-full-preview summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.wpb-save-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .windows-playbooks {
+    padding: 18px;
+  }
+
+  .wpb-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .wpb-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wpb-heading {
+    flex-direction: column;
+  }
+
+  .wpb-detail {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 650px) {
+  .wpb-list {
+    grid-template-columns: 1fr;
+  }
+
+  .wpb-detail > header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .wpb-heading h2 {
+    font-size: 18px;
+  }
+}
+
+.desktop-shell.reduce-motion .windows-playbooks *,
+.desktop-shell.reduce-motion .wpb-dialog * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windows-playbooks *,
+  .wpb-dialog * {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .windows-playbooks select,
+  .wpb-dialog select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 10px;
+  }
+}

@@ -1,0 +1,218 @@
+.windows-package-review {
+  --wpr-card-bg: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  --wpr-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.5);
+  --package-error: #ef9f9f;
+  --package-success: #87c4a0;
+
+  color: var(--text);
+  min-width: 0;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.desktop-shell[data-color-scheme="light"] .windows-package-review {
+  --wpr-card-bg: color-mix(in srgb, var(--surface) 92%, #ffffff);
+  --wpr-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 6px 20px -14px rgba(15, 23, 42, 0.12);
+  --package-error: #b43f44;
+  --package-success: #28744a;
+}
+
+.windows-package-review dl {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 0 0 16px;
+}
+
+.windows-package-review dt {
+  color: var(--subtle);
+}
+
+.windows-package-review dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.windows-package-review code {
+  font: 11.5px/1.6 var(--code-font, "Cascadia Mono", Consolas, monospace);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.windows-package-review .package-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+.windows-package-review button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.windows-package-review button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.windows-package-review button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.windows-package-review button.primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent));
+  border-color: color-mix(in srgb, var(--accent) 78%, #000000);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.windows-package-review :is(button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.windows-package-review details {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.windows-package-review summary {
+  color: var(--subtle);
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.windows-package-review .package-inventory {
+  max-height: 340px;
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--wpr-card-bg);
+}
+
+.windows-package-review table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.windows-package-review :is(th, td) {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.windows-package-review th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--subtle);
+  background: color-mix(in srgb, var(--chrome) 86%, var(--surface));
+  position: sticky;
+  top: 0;
+}
+
+.windows-package-review td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.windows-package-review td:last-child {
+  max-width: 270px;
+}
+
+.windows-package-review .package-export-confirm {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--workspace-border, color-mix(in srgb, var(--accent) 55%, var(--line)));
+  border-radius: 12px;
+  background: var(--wpr-card-bg);
+  box-shadow: var(--wpr-shadow);
+}
+
+.windows-package-review .package-export-confirm > code {
+  display: block;
+  margin: 12px 0;
+}
+
+.windows-package-review .package-export-confirm > button {
+  margin-top: 10px;
+}
+
+.windows-package-review .package-error,
+.windows-package-review .package-message {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.windows-package-review .package-error {
+  color: var(--package-error);
+  border-color: color-mix(in srgb, var(--package-error) 40%, var(--line));
+  background: color-mix(in srgb, var(--package-error) 8%, var(--wpr-card-bg));
+}
+
+.windows-package-review .package-message {
+  color: var(--package-success);
+  border-color: color-mix(in srgb, var(--package-success) 40%, var(--line));
+  background: color-mix(in srgb, var(--package-success) 8%, var(--wpr-card-bg));
+}
+
+@media (max-width: 600px) {
+  .windows-package-review dl {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .windows-package-review dd {
+    margin-bottom: 9px;
+  }
+
+  .windows-package-review .package-export-confirm {
+    padding: 13px;
+  }
+}
+
+.desktop-shell.reduce-motion .windows-package-review button {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windows-package-review button {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .windows-package-review button,
+  .windows-package-review .package-export-confirm {
+    border-color: ButtonText;
+  }
+
+  .windows-package-review button.primary {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .windows-package-review .package-error,
+  .windows-package-review .package-message {
+    color: CanvasText;
+  }
+}

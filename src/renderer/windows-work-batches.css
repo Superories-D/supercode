@@ -1,0 +1,101 @@
+.wwb-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 14px;
+}
+
+.wwb-modes label {
+  flex-direction: row;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 74%, var(--bg));
+  margin: 0;
+  cursor: pointer;
+  color: var(--text);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.wwb-modes label:hover {
+  border-color: var(--strong-line);
+}
+
+.desktop-shell .modal .wwb-modes input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  margin: 3px 0 0;
+  flex: 0 0 auto;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.wwb-modes label:has(input:checked) {
+  border-color: var(--workspace-border, var(--accent));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 10%, var(--surface)));
+}
+
+.wwb-modes small {
+  display: block;
+  margin-top: 5px;
+  color: var(--subtle);
+  font-weight: 400;
+}
+
+.wwb-history {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 18px;
+}
+
+.wwb-history-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 14px;
+}
+
+.desktop-shell .modal .wwb-history-list button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.wwb-history-list button span,
+.wwb-history-list button small {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.desktop-shell .modal .wwb-history-list button.selected {
+  border-color: var(--workspace-border, var(--accent));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 10%, var(--surface)));
+}
+
+.wwb-batch-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.wwb-batch-title h4 {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .wwb-modes {
+    grid-template-columns: 1fr;
+  }
+
+  .wwb-history-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

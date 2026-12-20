@@ -1,0 +1,491 @@
+.windows-settings-card {
+  --ws-card-bg: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  --ws-input-bg: color-mix(in srgb, var(--bg) 72%, var(--control));
+  --ws-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.45);
+  --ws-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%239898a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--ws-card-bg);
+  box-shadow: var(--ws-shadow);
+  min-width: 0;
+  color: var(--text);
+}
+
+.desktop-shell[data-color-scheme="light"] .windows-settings-card {
+  --ws-card-bg: color-mix(in srgb, var(--surface) 92%, #ffffff);
+  --ws-input-bg: color-mix(in srgb, var(--bg) 82%, var(--chrome));
+  --ws-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 6px 20px -14px rgba(15, 23, 42, 0.12);
+  --ws-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%235a5a66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.windows-settings-card input,
+.windows-settings-card select,
+.windows-settings-card textarea {
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--ws-input-bg);
+  color: var(--text);
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.windows-settings-card select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: var(--ws-chevron);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.windows-settings-card input:focus-visible,
+.windows-settings-card select:focus-visible,
+.windows-settings-card textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.windows-settings-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.windows-settings-section-heading strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.windows-settings-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--subtle);
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  border: 1px solid var(--line);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.windows-settings-caption {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--subtle);
+}
+
+.windows-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.windows-settings-actions > button {
+  min-height: 32px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.windows-settings-actions > button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.windows-settings-actions > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.windows-settings-actions > button.windows-settings-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent));
+  border-color: color-mix(in srgb, var(--accent) 78%, #000000);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.windows-settings-card .windows-settings-error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, #ef4444 42%, var(--line));
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  color: #fca5a5;
+  font-size: 12.5px;
+}
+
+.desktop-shell[data-color-scheme="light"] .windows-settings-card .windows-settings-error {
+  color: #b91c1c;
+}
+
+.windows-settings-card .windows-settings-success {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, #22c55e 42%, var(--line));
+  background: color-mix(in srgb, #22c55e 10%, transparent);
+  color: #86efac;
+  font-size: 12.5px;
+}
+
+.desktop-shell[data-color-scheme="light"] .windows-settings-card .windows-settings-success {
+  color: #15803d;
+}
+
+.windows-profile-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.windows-profile-preview > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 72%, var(--bg));
+  display: grid;
+  gap: 3px;
+}
+
+.windows-profile-preview small {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.windows-profile-preview strong {
+  font-size: 12.5px;
+}
+
+.windows-settings-table-scroll {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.windows-settings-center,
+.windows-support-center {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.windows-settings-inline-status {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.windows-settings-refresh {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.windows-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.windows-state-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.windows-state-counts > div {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 74%, var(--bg));
+  display: grid;
+  gap: 3px;
+}
+
+.windows-state-counts small {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.windows-state-counts strong {
+  font-size: 16px;
+}
+
+.windows-time-range {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 76%, var(--bg));
+  width: fit-content;
+}
+
+.windows-time-range button {
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.windows-time-range button[aria-pressed="true"] {
+  background: var(--ws-card-bg);
+  border-color: var(--workspace-border, var(--strong-line));
+  color: var(--text);
+  font-weight: 600;
+}
+
+.windows-notification-snooze,
+.windows-settings-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.windows-about-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.windows-about-facts > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 72%, var(--bg));
+}
+
+.windows-about-facts dt {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.windows-about-facts dd {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  word-break: break-word;
+}
+
+.windows-about-fingerprint {
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 12px;
+}
+
+.windows-health-checks {
+  display: grid;
+  gap: 8px;
+}
+
+.windows-health-checks > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 74%, var(--bg));
+}
+
+.windows-health-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+}
+
+.windows-support-preview pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--ws-input-bg);
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 12px;
+  overflow: auto;
+  max-height: 220px;
+}
+
+.windows-local-help button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--accent, #4386f5);
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.windows-support-preview pre:focus-visible {
+  outline: 2px solid var(--accent, #4386f5);
+  outline-offset: 3px;
+}
+
+.desktop-shell.desktop-recovery-shell {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  overflow: auto;
+  background: var(--bg);
+}
+
+.desktop-recovery-card {
+  width: min(820px, calc(100% - 40px));
+  margin: 8vh auto 48px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 90%, var(--chrome));
+  border-radius: 18px;
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.55);
+}
+
+.desktop-recovery-brand {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--subtle);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.desktop-recovery-icon {
+  color: #d5ab76;
+}
+
+.desktop-recovery-card h1 {
+  color: var(--text);
+  font-size: 26px;
+  line-height: 1.4;
+  margin: 14px 0;
+}
+
+.desktop-recovery-card h1:focus {
+  outline: none;
+}
+
+.desktop-recovery-card > section > p {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 620px;
+  color: var(--subtle);
+}
+
+.desktop-recovery-card .desktop-recovery-note {
+  font-size: 12px;
+  color: var(--subtle);
+  margin: 14px 0;
+}
+
+.desktop-recovery-details {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  margin: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.desktop-recovery-details dt {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.desktop-recovery-details dd {
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.desktop-recovery-card > .windows-support-center {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.desktop-recovery-card button:focus-visible {
+  outline: 2px solid var(--accent, #4386f5);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .windows-settings-card {
+    padding: 16px;
+  }
+
+  .windows-settings-actions {
+    gap: 8px;
+  }
+
+  .windows-state-counts {
+    gap: 6px;
+  }
+
+  .windows-state-counts > div {
+    padding: 9px;
+  }
+
+  .desktop-recovery-card {
+    margin-top: 5vh;
+    padding: 22px;
+  }
+}
+
+.desktop-shell.reduce-motion .windows-settings-card * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windows-settings-card * {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .windows-settings-card,
+  .windows-settings-actions > button {
+    border-color: ButtonText;
+  }
+
+  .windows-settings-card select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 10px;
+  }
+
+  .windows-settings-card .windows-settings-error,
+  .windows-settings-card .windows-settings-success {
+    color: CanvasText;
+  }
+}

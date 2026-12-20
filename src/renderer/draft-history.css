@@ -1,0 +1,271 @@
+.draft-history-trigger,
+.desktop-shell .draft-history-trigger {
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.draft-history-trigger:hover:not(:disabled),
+.desktop-shell .draft-history-trigger:hover:not(:disabled) {
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, transparent));
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.draft-history-trigger small {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 13%, transparent));
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.draft-history,
+.desktop-shell .modal .draft-history {
+  display: grid;
+  gap: 14px;
+  color: var(--text);
+}
+
+.draft-history-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 2px 40px 2px 0;
+}
+
+.draft-history-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.draft-history-header p {
+  margin: 3px 0 0;
+  color: var(--subtle);
+  font-size: 12.5px;
+}
+
+.draft-history-header small {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--subtle);
+  font-size: 11.5px;
+}
+
+.draft-history-alert {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #e15c5c 40%, var(--line));
+  background: color-mix(in srgb, #e15c5c 10%, var(--surface));
+  font-size: 12.5px;
+}
+
+.draft-history-toolbar,
+.desktop-shell .modal .draft-history-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.draft-history-toolbar button,
+.desktop-shell .modal .draft-history-toolbar button,
+.draft-history-repair button,
+.desktop-shell .modal .draft-history-repair button {
+  height: 33px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.draft-history-toolbar button:hover:not(:disabled),
+.draft-history-repair button:hover:not(:disabled) {
+  border-color: var(--strong-line, var(--line));
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, var(--surface)));
+}
+
+.draft-history-repair {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #d89624 38%, var(--line));
+  background: color-mix(in srgb, #d89624 10%, var(--surface));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+.draft-history-repair label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.draft-history-body,
+.desktop-shell .modal .draft-history-body {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.85fr) minmax(0, 1.35fr);
+  gap: 12px;
+  min-height: 320px;
+}
+
+@media (max-width: 720px) {
+  .draft-history-body,
+  .desktop-shell .modal .draft-history-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.draft-history-list,
+.desktop-shell .modal .draft-history-list {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 58%, var(--bg));
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.draft-history-list > button,
+.desktop-shell .modal .draft-history-list > button {
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.draft-history-list > button:hover {
+  border-color: var(--line);
+}
+
+.draft-history-list > button[aria-pressed="true"],
+.desktop-shell .modal .draft-history-list > button[aria-pressed="true"] {
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 34%, var(--line)));
+}
+
+.draft-history-list strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.draft-history-list span {
+  font-size: 12.5px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.draft-history-list small,
+.draft-history-list > p {
+  font-size: 11.5px;
+  color: var(--subtle);
+  margin: 0;
+}
+
+.draft-history-list > p {
+  padding: 28px 12px;
+  text-align: center;
+}
+
+.draft-history-preview,
+.desktop-shell .modal .draft-history-preview {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.draft-history-preview textarea,
+.desktop-shell .modal .draft-history-preview textarea {
+  width: 100%;
+  min-height: 220px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.draft-history-preview > p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.draft-history-preview [data-testid="draft-restore"],
+.desktop-shell .modal .draft-history-preview [data-testid="draft-restore"] {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 12.5px;
+  font-weight: 600;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.desktop-shell .modal .draft-history-preview [data-testid="draft-restore"] {
+  color: #fff;
+}
+
+.draft-history-clear,
+.desktop-shell .modal .draft-history-clear {
+  width: fit-content;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, #e15c5c 35%, var(--line));
+  background: color-mix(in srgb, #e15c5c 8%, var(--surface));
+  color: color-mix(in srgb, #e15c5c 85%, var(--text));
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}

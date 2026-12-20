@@ -1,0 +1,748 @@
+.windows-workflow-overview {
+  --wov-card-bg: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  --wov-input-bg: color-mix(in srgb, var(--bg) 72%, var(--control));
+  --wov-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.5);
+  --wov-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%239898a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  color: var(--text);
+  container-type: inline-size;
+}
+
+.desktop-shell[data-color-scheme="light"] .windows-workflow-overview {
+  --wov-card-bg: color-mix(in srgb, var(--surface) 92%, #ffffff);
+  --wov-input-bg: color-mix(in srgb, var(--bg) 82%, var(--chrome));
+  --wov-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 6px 20px -14px rgba(15, 23, 42, 0.12);
+  --wov-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%235a5a66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.windows-portfolio,
+.windows-attention {
+  height: 100%;
+  min-height: 0;
+  padding: 20px 24px;
+  align-content: start;
+  overflow: auto;
+}
+
+.wov-modal {
+  width: min(1040px, 92vw);
+  max-height: 82vh;
+  overflow: auto;
+  padding: 4px 2px;
+}
+
+.windows-workflow-overview button,
+.windows-workflow-overview input,
+.windows-workflow-overview select {
+  font: inherit;
+  color: inherit;
+}
+
+.windows-workflow-overview input,
+.windows-workflow-overview select {
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--wov-input-bg);
+  padding: 7px 10px;
+  font-size: 13px;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.windows-workflow-overview input:focus-visible,
+.windows-workflow-overview select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.windows-workflow-overview select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: var(--wov-chevron);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.windows-workflow-overview input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.windows-workflow-overview button {
+  min-height: 31px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.windows-workflow-overview button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.windows-workflow-overview button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.windows-workflow-overview button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.wov-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wov-header h2 {
+  margin: 3px 0 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.wov-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wov-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.wov-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent)) !important;
+  border-color: color-mix(in srgb, var(--accent) 78%, #000000) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.wov-notice,
+.wov-feedback {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--wov-card-bg);
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
+.wov-notice {
+  border-color: color-mix(in srgb, #f59e0b 44%, var(--line));
+  background: color-mix(in srgb, #f59e0b 10%, var(--wov-card-bg));
+  color: var(--text);
+}
+
+.wov-saved-bar,
+.wov-history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 78%, var(--chrome));
+}
+
+.wov-saved-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
+.wov-saved-bar input {
+  width: min(220px, 40vw);
+  min-height: 30px;
+}
+
+.wov-query-bar {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--wov-card-bg);
+  box-shadow: var(--wov-shadow);
+}
+
+.wov-search {
+  display: grid;
+  gap: 5px;
+  max-width: 460px;
+}
+
+.wov-search span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--subtle);
+}
+
+.wov-filters {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.wov-filters summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.wov-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.wov-filter-grid label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.wov-project-options {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+
+.wov-project-options > span {
+  font-size: 12px;
+  color: var(--subtle);
+  font-weight: 500;
+}
+
+.wov-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wov-check-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.wov-scope-summary {
+  margin: 0;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+/* Portfolio split layout */
+.wov-portfolio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 1fr);
+  gap: 14px;
+  min-height: 0;
+  align-items: start;
+}
+
+.wov-table-region {
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--wov-card-bg);
+  box-shadow: var(--wov-shadow);
+  overflow: hidden;
+  display: grid;
+}
+
+.wov-table-scroll {
+  overflow: auto;
+  max-height: 520px;
+}
+
+.wov-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.wov-table-scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--subtle);
+  background: color-mix(in srgb, var(--chrome) 86%, var(--surface));
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.wov-table-scroll td {
+  padding: 10px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  vertical-align: middle;
+}
+
+.wov-table-scroll tbody tr {
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.wov-table-scroll tbody tr:hover {
+  background: var(--hover);
+}
+
+.wov-table-scroll tbody tr[aria-selected="true"] {
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+}
+
+.wov-table-scroll tbody tr[aria-selected="true"] td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.wov-overdue {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-overdue {
+  color: #b45309;
+}
+
+.wov-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 75%, var(--surface));
+  white-space: nowrap;
+}
+
+.wov-state.active {
+  color: #60a5fa;
+  border-color: color-mix(in srgb, #3b82f6 44%, var(--line));
+  background: color-mix(in srgb, #3b82f6 14%, transparent);
+}
+
+.wov-state.accepted {
+  color: #4ade80;
+  border-color: color-mix(in srgb, #22c55e 44%, var(--line));
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+}
+
+.wov-state.attention {
+  color: #fbbf24;
+  border-color: color-mix(in srgb, #f59e0b 46%, var(--line));
+  background: color-mix(in srgb, #f59e0b 14%, transparent);
+}
+
+.wov-state.awaiting-review {
+  color: #c084fc;
+  border-color: color-mix(in srgb, #a855f7 44%, var(--line));
+  background: color-mix(in srgb, #a855f7 14%, transparent);
+}
+
+.wov-state.revised {
+  color: #f472b6;
+  border-color: color-mix(in srgb, #ec4899 42%, var(--line));
+  background: color-mix(in srgb, #ec4899 14%, transparent);
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-state.active {
+  color: #1d4ed8;
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-state.accepted {
+  color: #15803d;
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-state.attention {
+  color: #b45309;
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-state.awaiting-review {
+  color: #7e22ce;
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-state.revised {
+  color: #be185d;
+}
+
+.wov-inspector {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--wov-card-bg);
+  box-shadow: var(--wov-shadow);
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.wov-inspector h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.wov-inspector p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--subtle);
+  line-height: 1.5;
+}
+
+.wov-inspector dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.wov-inspector dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+.wov-inspector dt {
+  color: var(--subtle);
+}
+
+.wov-inspector dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+  word-break: break-word;
+}
+
+.wov-inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.wov-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 65%, var(--surface));
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.wov-empty {
+  padding: 28px 18px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.wov-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.wov-location-history {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.wov-location-history summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.wov-location-history ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+/* Attention Center */
+.wov-attention-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 72%, var(--bg));
+  width: fit-content;
+  max-width: 100%;
+}
+
+.wov-attention-categories > button {
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--subtle);
+}
+
+.wov-attention-categories > button:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.wov-attention-categories > button[aria-pressed="true"] {
+  background: var(--wov-card-bg);
+  border-color: var(--workspace-border, var(--strong-line));
+  color: var(--text);
+  font-weight: 600;
+}
+
+.wov-attention-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  gap: 14px;
+  min-height: 0;
+  align-items: start;
+}
+
+.wov-attention-list {
+  display: grid;
+  gap: 8px;
+  max-height: 540px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.wov-attention-row {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--wov-card-bg) !important;
+  display: grid;
+  gap: 6px;
+}
+
+.wov-attention-row:hover {
+  border-color: var(--strong-line) !important;
+  background: var(--hover) !important;
+}
+
+.wov-attention-row[aria-pressed="true"] {
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 46%, var(--line))) !important;
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 10%, var(--wov-card-bg))) !important;
+  box-shadow: var(--wov-shadow);
+}
+
+.wov-attention-row[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.wov-attention-row > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.wov-attention-row > strong {
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.wov-attention-row > p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--subtle);
+  line-height: 1.45;
+}
+
+.wov-attention-kind {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+}
+
+.wov-attention-kind.approval {
+  color: #60a5fa;
+  border-color: color-mix(in srgb, #3b82f6 44%, var(--line));
+  background: color-mix(in srgb, #3b82f6 14%, transparent);
+}
+
+.wov-attention-kind.gate {
+  color: #fbbf24;
+  border-color: color-mix(in srgb, #f59e0b 46%, var(--line));
+  background: color-mix(in srgb, #f59e0b 14%, transparent);
+}
+
+.wov-attention-kind.recovery {
+  color: #c084fc;
+  border-color: color-mix(in srgb, #a855f7 44%, var(--line));
+  background: color-mix(in srgb, #a855f7 14%, transparent);
+}
+
+.wov-attention-kind.failure {
+  color: #f87171;
+  border-color: color-mix(in srgb, #ef4444 46%, var(--line));
+  background: color-mix(in srgb, #ef4444 14%, transparent);
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-attention-kind.approval {
+  color: #1d4ed8;
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-attention-kind.gate {
+  color: #b45309;
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-attention-kind.recovery {
+  color: #7e22ce;
+}
+
+.desktop-shell[data-color-scheme="light"] .wov-attention-kind.failure {
+  color: #dc2626;
+}
+
+.wov-attention-detail {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--wov-card-bg);
+  box-shadow: var(--wov-shadow);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.wov-attention-detail h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wov-attention-detail p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--subtle);
+  line-height: 1.5;
+}
+
+.wov-path {
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 11.5px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+@container (max-width: 820px) {
+  .wov-portfolio-layout,
+  .wov-attention-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .windows-portfolio,
+  .windows-attention {
+    padding: 16px;
+  }
+
+  .wov-portfolio-layout,
+  .wov-attention-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.desktop-shell.reduce-motion .windows-workflow-overview * {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windows-workflow-overview * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .windows-workflow-overview select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 10px;
+  }
+
+  .wov-primary {
+    border: 2px solid ButtonText !important;
+  }
+}

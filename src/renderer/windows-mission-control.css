@@ -1,0 +1,1185 @@
+.windows-mission-control {
+  --wmc-card-bg: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  --wmc-card-raised: color-mix(in srgb, var(--surface) 76%, var(--control));
+  --wmc-input-bg: color-mix(in srgb, var(--bg) 72%, var(--control));
+  --wmc-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.55);
+  --wmc-accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --wmc-accent-border: color-mix(in srgb, var(--accent) 44%, var(--line));
+  --wmc-accent-contrast: #ffffff;
+  --wmc-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%239898a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.desktop-shell[data-color-scheme="light"] .windows-mission-control {
+  --wmc-card-bg: color-mix(in srgb, var(--surface) 92%, #ffffff);
+  --wmc-card-raised: color-mix(in srgb, var(--chrome) 70%, var(--surface));
+  --wmc-input-bg: color-mix(in srgb, var(--bg) 82%, var(--chrome));
+  --wmc-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) inset, 0 6px 20px -14px rgba(15, 23, 42, 0.12);
+  --wmc-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%235a5a66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.windows-mission-control button,
+.windows-mission-control input,
+.windows-mission-control textarea,
+.windows-mission-control select,
+.wmc-modal button,
+.wmc-modal input,
+.wmc-modal textarea,
+.wmc-modal select {
+  font: inherit;
+  color: inherit;
+}
+
+.windows-mission-control input,
+.windows-mission-control textarea,
+.windows-mission-control select,
+.wmc-modal input,
+.wmc-modal textarea,
+.wmc-modal select {
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--wmc-input-bg, color-mix(in srgb, var(--bg) 72%, var(--control)));
+  padding: 8px 11px;
+  font-size: 13px;
+  line-height: 1.45;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.windows-mission-control input:hover,
+.windows-mission-control textarea:hover,
+.windows-mission-control select:hover,
+.wmc-modal input:hover,
+.wmc-modal textarea:hover,
+.wmc-modal select:hover {
+  border-color: var(--strong-line);
+}
+
+.windows-mission-control input:focus-visible,
+.windows-mission-control textarea:focus-visible,
+.windows-mission-control select:focus-visible,
+.wmc-modal input:focus-visible,
+.wmc-modal textarea:focus-visible,
+.wmc-modal select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.windows-mission-control select,
+.wmc-modal select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  background-image: var(--wmc-chevron, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%239898a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"));
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-modal select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%235a5a66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.windows-mission-control input[type="checkbox"],
+.windows-mission-control input[type="radio"],
+.wmc-modal input[type="checkbox"],
+.wmc-modal input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  padding: 0;
+  border-radius: 4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.windows-mission-control input[type="radio"],
+.wmc-modal input[type="radio"] {
+  border-radius: 999px;
+}
+
+.windows-mission-control button,
+.wmc-modal button {
+  min-height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 86%, var(--surface));
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease, box-shadow 140ms ease;
+}
+
+.windows-mission-control button:hover:not(:disabled),
+.wmc-modal button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.windows-mission-control button:focus-visible,
+.wmc-modal button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.windows-mission-control button:disabled,
+.wmc-modal button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.windows-mission-control button.wmc-primary,
+.wmc-modal button.wmc-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent));
+  border-color: color-mix(in srgb, var(--accent) 78%, #000000);
+  color: var(--wmc-accent-contrast, #ffffff);
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 4px 12px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.windows-mission-control button.wmc-primary:hover:not(:disabled),
+.wmc-modal button.wmc-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 84%, #ffffff), color-mix(in srgb, var(--accent) 94%, #000000));
+  border-color: var(--accent);
+}
+
+.wmc-icon-button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 4px 8px;
+}
+
+.wmc-danger-text {
+  color: #f87171;
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-danger-text {
+  color: #dc2626;
+}
+
+.wmc-mono {
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+}
+
+.wmc-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.wmc-caption {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.wmc-prewrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wmc-grow {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.wmc-field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.wmc-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wmc-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.wmc-section-heading h3,
+.wmc-section-heading h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wmc-section-heading > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wmc-section-heading > button > span {
+  opacity: 0.72;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wmc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wmc-alert,
+.wmc-success-note,
+.wmc-inline-error {
+  margin: 10px 18px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #f59e0b 40%, var(--line));
+  background: color-mix(in srgb, #f59e0b 10%, var(--surface));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wmc-alert p,
+.wmc-success-note p,
+.wmc-inline-error p {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.wmc-success-note {
+  border-color: color-mix(in srgb, #22c55e 40%, var(--line));
+  background: color-mix(in srgb, #22c55e 10%, var(--surface));
+}
+
+.wmc-inline-error {
+  margin: 0 0 12px;
+  border-color: color-mix(in srgb, #ef4444 42%, var(--line));
+  background: color-mix(in srgb, #ef4444 10%, var(--surface));
+}
+
+.wmc-workspace-notice {
+  margin: 0;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  padding: 9px 18px;
+}
+
+.wmc-detail-notice {
+  margin: 0;
+}
+
+.wmc-item-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 80%, var(--surface));
+  color: var(--subtle);
+}
+
+.wmc-item-state.active {
+  color: #60a5fa;
+  border-color: color-mix(in srgb, #3b82f6 44%, var(--line));
+  background: color-mix(in srgb, #3b82f6 14%, transparent);
+}
+
+.wmc-item-state.attention {
+  color: #fbbf24;
+  border-color: color-mix(in srgb, #f59e0b 46%, var(--line));
+  background: color-mix(in srgb, #f59e0b 14%, transparent);
+}
+
+.wmc-item-state.awaiting-review {
+  color: #c084fc;
+  border-color: color-mix(in srgb, #a855f7 44%, var(--line));
+  background: color-mix(in srgb, #a855f7 14%, transparent);
+}
+
+.wmc-item-state.accepted {
+  color: #4ade80;
+  border-color: color-mix(in srgb, #22c55e 44%, var(--line));
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-item-state.active {
+  color: #1d4ed8;
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-item-state.attention {
+  color: #b45309;
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-item-state.awaiting-review {
+  color: #7e22ce;
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-item-state.accepted {
+  color: #15803d;
+}
+
+/* Work detail pane */
+.wmc-work-detail {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.wmc-work-detail > header,
+.wmc-work-detail > nav,
+.wmc-work-detail > .wmc-detail-notice,
+.wmc-work-detail > footer {
+  flex-shrink: 0;
+}
+
+.wmc-work-detail > header {
+  padding: 16px 24px 12px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 58%, var(--bg));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.wmc-work-detail > .wmc-tabs {
+  margin: 12px 24px 0;
+}
+
+.wmc-work-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.wmc-work-heading h2 {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.wmc-work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.wmc-work-meta span {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 84%, var(--bg));
+}
+
+.wmc-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 78%, var(--bg));
+  width: fit-content;
+  max-width: 100%;
+}
+
+.wmc-tabs > button {
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.wmc-tabs > button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--hover) 72%, transparent);
+  border-color: transparent;
+  color: var(--text);
+}
+
+.wmc-tabs > button[aria-selected="true"] {
+  background: var(--wmc-card-bg);
+  border-color: var(--workspace-border, var(--strong-line));
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+.wmc-tabs > button > span {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--control) 85%, var(--surface));
+  color: var(--subtle);
+  font-size: 11px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.wmc-tabs > button[aria-selected="true"] > span {
+  background: var(--workspace-tint, var(--wmc-accent-soft));
+  color: var(--accent);
+}
+
+.wmc-detail-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 18px 24px 24px;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+/* Brief & step forms: elevated studio cards instead of giant flat dark boxes */
+.wmc-brief-editor,
+.wmc-plan,
+.wmc-review-form,
+.wmc-frozen {
+  width: 100%;
+  max-width: 880px;
+  display: grid;
+  gap: 16px;
+}
+
+.wmc-brief-editor > fieldset,
+.wmc-step-editor > fieldset {
+  margin: 0;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  box-shadow: var(--wmc-card-shadow);
+  display: grid;
+  gap: 14px;
+}
+
+.wmc-brief-editor label,
+.wmc-step-editor label,
+.wmc-review-form label,
+.wmc-modal label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--subtle);
+  min-width: 0;
+}
+
+.wmc-brief-editor label > span,
+.wmc-step-editor label > span,
+.wmc-review-form label > span,
+.wmc-modal label > span {
+  font-weight: 500;
+}
+
+.wmc-brief-editor label.wmc-check,
+.wmc-step-editor label.wmc-check,
+.wmc-review-form label.wmc-check,
+.wmc-modal label.wmc-check {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.wmc-brief-editor textarea,
+.wmc-step-editor textarea,
+.wmc-review-form textarea,
+.wmc-modal textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+
+.wmc-subsection {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 64%, var(--bg));
+  display: grid;
+  gap: 12px;
+}
+
+/* Docked footer action bar */
+.wmc-work-actions {
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 76%, var(--bg));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wmc-unsaved {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fbbf24;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-unsaved {
+  color: #b45309;
+}
+
+.wmc-saved {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+/* Plan & criteria */
+.wmc-plan-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.wmc-step-list {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 62%, var(--surface));
+}
+
+.wmc-step-list > button {
+  position: relative;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 8px;
+  align-items: center;
+}
+
+.wmc-step-list > button:hover {
+  background: color-mix(in srgb, var(--surface) 75%, var(--hover));
+  border-color: var(--line);
+}
+
+.wmc-step-list > button[aria-current="step"] {
+  background: var(--wmc-card-bg);
+  border-color: var(--workspace-border, var(--wmc-accent-border));
+  box-shadow: var(--wmc-card-shadow);
+}
+
+.wmc-step-list > button[aria-current="step"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.wmc-step-list > button > span:last-child {
+  grid-column: 1 / -1;
+  color: var(--subtle);
+  font-size: 11px;
+}
+
+.wmc-step-number {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 80%, var(--surface));
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.wmc-step-list > button[aria-current="step"] .wmc-step-number {
+  border-color: var(--workspace-border, var(--wmc-accent-border));
+  background: var(--workspace-tint, var(--wmc-accent-soft));
+  color: var(--accent);
+}
+
+.wmc-step-editor {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.wmc-dependencies {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 52%, var(--surface));
+}
+
+.wmc-dependencies > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wmc-advanced {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+  padding: 10px 14px;
+}
+
+.wmc-advanced summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.wmc-advanced > div {
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.wmc-criteria {
+  display: grid;
+  gap: 8px;
+}
+
+.wmc-criteria.compact .wmc-criterion {
+  padding: 10px 12px;
+}
+
+.wmc-criterion {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  display: grid;
+  gap: 10px;
+}
+
+.wmc-criterion-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wmc-criterion-main strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.wmc-criterion-main p,
+.wmc-criterion-details p,
+.wmc-blockers p,
+.wmc-requests p,
+.wmc-run-summary p,
+.wmc-stage-details p,
+.wmc-gate-prompt p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--subtle);
+  line-height: 1.5;
+}
+
+.wmc-criterion-details {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+
+.wmc-inline-empty {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
+/* Execution / runs */
+.wmc-run-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wmc-run-state {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 75%, var(--surface));
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wmc-run-state.active {
+  color: #60a5fa;
+  border-color: color-mix(in srgb, #3b82f6 44%, var(--line));
+  background: color-mix(in srgb, #3b82f6 14%, transparent);
+}
+
+.wmc-run-state.attention {
+  color: #fbbf24;
+  border-color: color-mix(in srgb, #f59e0b 46%, var(--line));
+  background: color-mix(in srgb, #f59e0b 14%, transparent);
+}
+
+.wmc-run-state.awaiting-review {
+  color: #c084fc;
+  border-color: color-mix(in srgb, #a855f7 44%, var(--line));
+  background: color-mix(in srgb, #a855f7 14%, transparent);
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-run-state.active {
+  color: #1d4ed8;
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-run-state.attention {
+  color: #b45309;
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-run-state.awaiting-review {
+  color: #7e22ce;
+}
+
+.wmc-run-summary,
+.wmc-blockers,
+.wmc-requests {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  box-shadow: var(--wmc-card-shadow);
+  display: grid;
+  gap: 8px;
+}
+
+.wmc-blockers {
+  border-color: color-mix(in srgb, #f59e0b 42%, var(--line));
+  background: color-mix(in srgb, #f59e0b 8%, var(--wmc-card-bg));
+}
+
+.wmc-requests {
+  border-color: var(--workspace-border, var(--wmc-accent-border));
+  background: var(--workspace-tint, var(--wmc-card-bg));
+}
+
+.wmc-run-stages {
+  display: grid;
+  gap: 10px;
+}
+
+.wmc-run-stage {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  box-shadow: var(--wmc-card-shadow);
+  display: grid;
+  gap: 10px;
+}
+
+.wmc-run-stage-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wmc-run-stage-main strong {
+  font-size: 13.5px;
+}
+
+.wmc-job-state {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 75%, var(--surface));
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--subtle);
+}
+
+.wmc-job-state.running {
+  color: #60a5fa;
+  border-color: color-mix(in srgb, #3b82f6 44%, var(--line));
+  background: color-mix(in srgb, #3b82f6 14%, transparent);
+}
+
+.desktop-shell[data-color-scheme="light"] .wmc-job-state.running {
+  color: #1d4ed8;
+}
+
+.wmc-stage-details {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+
+.wmc-stage-evidence {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--wmc-input-bg);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: auto;
+  max-height: 220px;
+}
+
+.wmc-verification-slot {
+  min-width: 0;
+}
+
+/* Review & decision journal */
+.wmc-review-form {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  box-shadow: var(--wmc-card-shadow);
+}
+
+.wmc-review-criteria {
+  display: grid;
+  gap: 10px;
+}
+
+.wmc-review-criteria > div,
+.wmc-review-criteria > label {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.wmc-review-criteria > label > span {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.wmc-review-criteria > label strong {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.wmc-review-criteria > label em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.wmc-review-criteria > label small {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.wmc-evidence-count {
+  margin-left: 8px;
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.wmc-review-history,
+.wmc-decision-journal {
+  display: grid;
+  gap: 8px;
+}
+
+.wmc-review-history article,
+.wmc-decision-journal article {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  display: grid;
+  gap: 4px;
+}
+
+.wmc-review-history header,
+.wmc-decision-journal header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.wmc-review-history p,
+.wmc-decision-journal p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--subtle);
+  line-height: 1.5;
+}
+
+/* Frozen / gate / merge / modals */
+.wmc-frozen-stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wmc-frozen-stage-tabs button[aria-selected="true"] {
+  background: var(--workspace-tint, var(--wmc-accent-soft));
+  border-color: var(--workspace-border, var(--wmc-accent-border));
+  color: var(--text);
+  font-weight: 600;
+}
+
+.wmc-frozen-input,
+.wmc-gate-prompt {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  display: grid;
+  gap: 8px;
+}
+
+.wmc-facts {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.wmc-facts > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.wmc-facts dt {
+  color: var(--subtle);
+}
+
+.wmc-facts dd {
+  margin: 0;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.wmc-input-action {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 75%, var(--bg));
+  display: grid;
+  gap: 10px;
+}
+
+.wmc-modal {
+  display: grid;
+  gap: 14px;
+  width: min(640px, 88vw);
+  max-height: min(82vh, 760px);
+  overflow: auto;
+}
+
+.wmc-modal h2,
+.wmc-modal h3,
+.wmc-modal p {
+  margin: 0;
+}
+
+.wmc-modal > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wmc-modal > footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.wmc-merge {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.wmc-merge-choice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.wmc-version-list {
+  display: grid;
+  gap: 8px;
+}
+
+.wmc-version-list article {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wmc-request-modal {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--wmc-card-bg);
+  display: grid;
+  gap: 6px;
+}
+
+.wmc-playbooks-slot {
+  width: 100%;
+  max-width: 100%;
+  max-height: min(82vh, 760px);
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+}
+
+@container (max-width: 960px) {
+
+  .wmc-plan-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .wmc-work-detail > header,
+  .wmc-detail-scroll,
+  .wmc-work-actions {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 960px) {
+
+  .wmc-plan-layout {
+    grid-template-columns: 1fr;
+  }
+
+
+}
+
+.desktop-shell.reduce-motion .windows-mission-control *,
+.desktop-shell.reduce-motion .wmc-modal * {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windows-mission-control *,
+  .wmc-modal * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .windows-mission-control select,
+  .wmc-modal select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 10px;
+  }
+
+  .windows-mission-control button.wmc-primary,
+  .wmc-modal button.wmc-primary {
+    border: 2px solid ButtonText;
+  }
+}

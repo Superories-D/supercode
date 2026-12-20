@@ -1,0 +1,142 @@
+{
+  "name": "supercode",
+  "productName": "Supercode",
+  "version": "0.9.0-beta.1",
+  "description": "A local workspace for Codex and Antigravity with cross-agent delegation, visible progress and resumable tasks",
+  "author": "Supercode contributors",
+  "homepage": "https://github.com/Superories-D/supercode",
+  "repository": { "type": "git", "url": "git+https://github.com/Superories-D/supercode.git" },
+  "bugs": { "url": "https://github.com/Superories-D/supercode/issues" },
+  "private": true,
+  "license": "MIT",
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "test": "vitest run",
+    "check": "npm run build && npm test",
+    "start": "electron .",
+    "relay": "node scripts/relay.cjs",
+    "package:win": "npm run build:windows && electron-builder --win --x64 --publish never",
+    "package:dir": "npm run build:windows && electron-builder --win --x64 --dir --publish never",
+    "serve": "node dist/server/main.cjs",
+    "package:server": "npm run build && node scripts/package-server.mjs",
+    "tunnel": "node scripts/remote-tunnel.cjs",
+    "assets:windows": "node scripts/windows-assets.mjs",
+    "build:windows": "tsc --noEmit && node scripts/build.mjs --windows-only",
+    "check:windows": "npm run build:windows && npm test && node scripts/windows-release.mjs verify",
+    "verify:windows": "node scripts/windows-release.mjs verify",
+    "package:source": "node scripts/source-package.mjs pack",
+    "verify:source": "node scripts/source-package.mjs verify",
+    "qa:windows:native": "node scripts/qa/windows-release-native.cjs",
+    "verify:windows:release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/verify-release.ps1",
+    "qa:windows:ui": "tsc --project scripts/qa/tsconfig.json --noEmit && node scripts/qa/windows-mission-ui.cjs",
+    "qa:windows:mission": "tsc --project scripts/qa/tsconfig.json --noEmit && node scripts/qa/windows-mission-ui.cjs",
+    "qa:subagents": "tsc --project scripts/qa/tsconfig.subagents.json --noEmit && node scripts/qa/subagents-native.cjs",
+    "qa:subagents:rotation": "tsc --project scripts/qa/tsconfig.subagents.json --noEmit && node scripts/qa/subagents-native.cjs --rotation",
+    "qa:subagents:live": "tsc --project scripts/qa/tsconfig.subagents.json --noEmit && node scripts/qa/subagents-live.cjs --live",
+    "qa:cross-provider": "node scripts/qa/cross-provider-live.cjs"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "katex": "^0.19.0",
+    "lucide-react": "^1.59.0",
+    "opencc-js": "^1.4.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "ws": "8.22.0",
+    "zod": "4.3.6"
+  },
+  "overrides": {
+    "katex": "$katex"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/ws": "8.18.1",
+    "electron": "44.7.0",
+    "electron-builder": "26.8.1",
+    "esbuild": "0.27.3",
+    "typescript": "5.9.3",
+    "vitest": "4.0.18"
+  },
+  "build": {
+    "appId": "dev.superories.supercode",
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/main/**/*",
+      "dist/renderer/**/*",
+      "dist/assets/**/*",
+      "dist/notices/**/*",
+      "dist/build-manifest.json",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/native",
+        "to": "windows"
+      },
+      {
+        "from": "scripts/windows",
+        "to": "windows"
+      },
+      {
+        "from": "scripts/relay.cjs",
+        "to": "relay.cjs"
+      },
+      {
+        "from": "scripts/remote.cjs",
+        "to": "remote.cjs"
+      },
+      {
+        "from": "scripts/remote-store.cjs",
+        "to": "remote-store.cjs"
+      },
+      {
+        "from": "scripts/remote-tunnel.cjs",
+        "to": "remote-tunnel.cjs"
+      },
+      {
+        "from": "scripts/inspect-state.cjs",
+        "to": "inspect-state.cjs"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build-resources/relay.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Supercode-Setup-${version}-${arch}.exe",
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Supercode",
+      "license": "LICENSE",
+      "installerIcon": "build-resources/relay.ico",
+      "uninstallerIcon": "build-resources/relay.ico"
+    },
+    "portable": {
+      "artifactName": "Supercode-Portable-${version}-${arch}.exe"
+    },
+    "asar": true,
+    "beforePack": "scripts/before-pack-windows.cjs",
+    "afterAllArtifactBuild": "scripts/after-artifacts-windows.cjs"
+  }
+}

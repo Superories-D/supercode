@@ -1,0 +1,586 @@
+.modal-icon-badge,
+.desktop-shell .modal .modal-icon-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--workspace-border, color-mix(in srgb, var(--accent) 30%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+  color: var(--accent);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* ================================
+ * Attention Inbox Modal
+ * ================================ */
+.attention-inbox,
+.desktop-shell .modal .attention-inbox {
+  display: grid;
+  gap: 14px;
+  color: var(--text);
+}
+
+.attention-inbox .inbox-header,
+.desktop-shell .modal .attention-inbox .inbox-header,
+.chat-search-workspace .chat-search-header,
+.desktop-shell .modal .chat-search-workspace .chat-search-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 2px 40px 4px 0;
+}
+
+.attention-inbox .inbox-header h2,
+.chat-search-workspace .chat-search-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.attention-inbox .inbox-header p,
+.chat-search-workspace .chat-search-header p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
+.attention-inbox .inbox-filters,
+.desktop-shell .modal .attention-inbox .inbox-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 210px);
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .attention-inbox .inbox-filters,
+  .desktop-shell .modal .attention-inbox .inbox-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.attention-inbox .inbox-search-field,
+.desktop-shell .modal .attention-inbox .inbox-search-field {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--subtle);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attention-inbox .inbox-search-field:focus-within {
+  border-color: var(--accent);
+}
+
+.attention-inbox .inbox-search-field input,
+.desktop-shell .modal .attention-inbox .inbox-search-field input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--text);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.attention-inbox .inbox-filters select,
+.desktop-shell .modal .attention-inbox .inbox-filters select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.attention-inbox .inbox-tabs,
+.desktop-shell .modal .attention-inbox .inbox-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 65%, var(--bg));
+  width: fit-content;
+}
+
+.attention-inbox .inbox-tabs button,
+.desktop-shell .modal .attention-inbox .inbox-tabs button {
+  height: 29px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.attention-inbox .inbox-tabs button:hover:not([aria-pressed="true"]) {
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, transparent));
+  color: var(--text);
+}
+
+.attention-inbox .inbox-tabs button[aria-pressed="true"],
+.desktop-shell .modal .attention-inbox .inbox-tabs button[aria-pressed="true"] {
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 13%, var(--surface)));
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 32%, var(--line)));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.attention-inbox .inbox-alert {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #e15c5c 40%, var(--line));
+  background: color-mix(in srgb, #e15c5c 10%, var(--surface));
+  font-size: 12.5px;
+}
+
+.attention-inbox .inbox-items,
+.desktop-shell .modal .attention-inbox .inbox-items {
+  display: grid;
+  gap: 10px;
+  max-height: min(460px, 56vh);
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.attention-inbox .inbox-items > article,
+.desktop-shell .modal .attention-inbox .inbox-items > article {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  padding: 13px 14px;
+  display: grid;
+  gap: 7px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.attention-inbox .inbox-items > article:hover,
+.desktop-shell .modal .attention-inbox .inbox-items > article:hover {
+  border-color: var(--strong-line, var(--line));
+  box-shadow: 0 4px 14px color-mix(in srgb, #000 12%, transparent);
+}
+
+.attention-inbox .inbox-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.attention-inbox .inbox-item-head strong {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, transparent));
+  border: 1px solid var(--workspace-border, color-mix(in srgb, var(--accent) 26%, var(--line)));
+  color: var(--accent);
+}
+
+.attention-inbox article[data-inbox-kind="approval"] .inbox-item-head strong,
+.attention-inbox article[data-inbox-kind="question"] .inbox-item-head strong {
+  background: color-mix(in srgb, #d89624 14%, transparent);
+  border-color: color-mix(in srgb, #d89624 34%, var(--line));
+  color: color-mix(in srgb, #d89624 85%, var(--text));
+}
+
+.attention-inbox article[data-inbox-kind="error"] .inbox-item-head strong {
+  background: color-mix(in srgb, #e15c5c 14%, transparent);
+  border-color: color-mix(in srgb, #e15c5c 36%, var(--line));
+  color: color-mix(in srgb, #e15c5c 85%, var(--text));
+}
+
+.attention-inbox article[data-inbox-kind="complete"] .inbox-item-head strong {
+  background: color-mix(in srgb, #2da66b 14%, transparent);
+  border-color: color-mix(in srgb, #2da66b 34%, var(--line));
+  color: color-mix(in srgb, #2da66b 85%, var(--text));
+}
+
+.attention-inbox .inbox-item-head time {
+  color: var(--subtle);
+  font-size: 11.5px;
+}
+
+.attention-inbox .inbox-open,
+.desktop-shell .modal .attention-inbox .inbox-open {
+  width: 100%;
+  padding: 2px 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.attention-inbox .inbox-open:hover {
+  color: var(--accent);
+}
+
+.attention-inbox .inbox-items > article > small {
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+.attention-inbox .inbox-items > article pre {
+  margin: 2px 0 0;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 75%, var(--surface));
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  max-height: 130px;
+  overflow: auto;
+}
+
+.attention-inbox .inbox-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 4px;
+}
+
+.attention-inbox .inbox-item-actions button,
+.desktop-shell .modal .attention-inbox .inbox-item-actions button {
+  height: 29px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.attention-inbox .inbox-item-actions button:hover:not(:disabled) {
+  border-color: var(--strong-line, var(--line));
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, var(--surface)));
+}
+
+.attention-inbox .inbox-item-actions button.is-ack {
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 32%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+  color: var(--accent);
+}
+
+.attention-inbox .inbox-empty {
+  padding: 40px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 45%, var(--bg));
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.attention-inbox .inbox-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, #2da66b 14%, var(--surface));
+  color: #2da66b;
+  display: inline-grid;
+  place-items: center;
+}
+
+.attention-inbox .inbox-empty h3,
+.attention-inbox .inbox-empty p {
+  margin: 0;
+}
+
+.attention-inbox .inbox-empty p {
+  color: var(--subtle);
+  font-size: 12.5px;
+}
+
+/* ================================
+ * ChatSearch Modal (Overrides search-activity.css safely)
+ * ================================ */
+.chat-search.chat-search-workspace,
+.desktop-shell .modal .chat-search.chat-search-workspace {
+  display: grid;
+  gap: 12px;
+  color: var(--text);
+}
+
+.chat-search-workspace .conversation-search-controls,
+.desktop-shell .modal .chat-search-workspace .conversation-search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .chat-search-workspace .conversation-search-controls,
+  .desktop-shell .modal .chat-search-workspace .conversation-search-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chat-search-workspace .conversation-search-controls input,
+.desktop-shell .modal .chat-search-workspace .conversation-search-controls input,
+.chat-search-workspace .conversation-search-controls select,
+.desktop-shell .modal .chat-search-workspace .conversation-search-controls select {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 13px;
+}
+
+.chat-search-workspace .conversation-search-controls input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.chat-search-workspace .conversation-search-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #e15c5c 40%, var(--line));
+  background: color-mix(in srgb, #e15c5c 10%, var(--surface));
+  font-size: 12.5px;
+}
+
+.chat-search-workspace .conversation-search-summary,
+.desktop-shell .modal .chat-search-workspace .conversation-search-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.chat-search-workspace .conversation-search-summary > div,
+.chat-search-workspace .search-detail-toolbar > div,
+.chat-search-workspace > footer > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-search-workspace .conversation-search-summary button,
+.desktop-shell .modal .chat-search-workspace .conversation-search-summary button,
+.chat-search-workspace .search-detail-toolbar button,
+.desktop-shell .modal .chat-search-workspace .search-detail-toolbar button,
+.chat-search-workspace > footer button,
+.desktop-shell .modal .chat-search-workspace > footer button {
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.chat-search-workspace .conversation-search-summary button:hover:not(:disabled),
+.chat-search-workspace .search-detail-toolbar button:hover:not(:disabled),
+.chat-search-workspace > footer button:hover:not(:disabled) {
+  border-color: var(--strong-line, var(--line));
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, var(--surface)));
+}
+
+.chat-search-workspace .conversation-search-body,
+.desktop-shell .modal .chat-search-workspace .conversation-search-body {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.9fr) minmax(0, 1.35fr);
+  gap: 12px;
+  min-height: 360px;
+  max-height: min(520px, 58vh);
+}
+
+@media (max-width: 760px) {
+  .chat-search-workspace .conversation-search-body,
+  .desktop-shell .modal .chat-search-workspace .conversation-search-body {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: none;
+  }
+}
+
+.chat-search-workspace .search-results,
+.desktop-shell .modal .chat-search-workspace .search-results {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 58%, var(--bg));
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.chat-search-workspace .search-results > p {
+  margin: 0;
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--subtle);
+  font-size: 12.5px;
+}
+
+.chat-search-workspace .search-results button[role="option"],
+.desktop-shell .modal .chat-search-workspace .search-results button[role="option"] {
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.chat-search-workspace .search-results button[role="option"]:hover {
+  border-color: var(--line);
+}
+
+.chat-search-workspace .search-results button[aria-selected="true"],
+.desktop-shell .modal .chat-search-workspace .search-results button[aria-selected="true"] {
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 34%, var(--line)));
+}
+
+.chat-search-workspace .search-results button small {
+  color: var(--subtle);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.chat-search-workspace .search-results button > span {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.chat-search-workspace .search-detail,
+.desktop-shell .modal .chat-search-workspace .search-detail {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  padding: 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chat-search-workspace .search-detail-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-search-workspace .search-detail-toolbar strong {
+  margin-right: auto;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.chat-search-workspace .search-detail-toolbar span {
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+.chat-search-workspace .search-detail pre {
+  margin: 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.chat-search-workspace .search-detail > p {
+  margin: 0;
+  color: var(--subtle);
+  font-size: 12.5px;
+  align-self: center;
+  text-align: center;
+}
+
+.chat-search-workspace mark {
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--text);
+}
+
+.chat-search-workspace mark[data-active="true"] {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.desktop-shell .chat-search-workspace mark[data-active="true"] {
+  color: #fff;
+}
+
+.chat-search-workspace > footer,
+.desktop-shell .modal .chat-search-workspace > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.chat-search-workspace > footer small {
+  color: var(--subtle);
+  font-size: 11.5px;
+}

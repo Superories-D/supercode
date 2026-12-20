@@ -1,0 +1,288 @@
+.wm-project-tools {
+  width: 100%;
+  max-width: 100%;
+  height: min(720px, 80vh);
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.wm-project-tool-menu {
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 76%, var(--bg));
+  padding: 16px 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  min-height: 0;
+}
+
+.wm-project-tool-menu > header {
+  display: grid;
+  gap: 4px;
+  padding: 2px 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wm-project-tool-menu > header h2,
+.wm-project-tool-menu > header p,
+.wm-navigation-note strong,
+.wm-navigation-note p,
+.wm-project-blueprints h3,
+.wm-project-blueprints p,
+.wm-project-restore h3,
+.wm-project-restore p {
+  margin: 0;
+}
+
+.wm-project-tool-menu > header h2 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.wm-project-tool-menu > header p {
+  font-size: 12px;
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+}
+
+.wm-project-tool-menu > nav {
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding-right: 2px;
+}
+
+.wm-project-tool-menu > nav > div {
+  display: grid;
+  gap: 4px;
+}
+
+.wm-project-tool-menu > nav > div > h3 {
+  margin: 0 0 2px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.wm-project-tool-menu > nav button {
+  position: relative;
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.wm-project-tool-menu > nav button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.wm-project-tool-menu > nav button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 44%, var(--line)));
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.14);
+}
+
+.wm-project-tool-menu > nav button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.wm-project-tool-menu > footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wm-project-tool-menu > footer button {
+  width: 100%;
+  min-height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wm-project-tool-menu > footer button:hover {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.wm-project-tool-content {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px 22px;
+  background: var(--bg);
+}
+
+.wm-execution-tools {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.wm-verification-bridge {
+  display: grid;
+  gap: 14px;
+}
+
+.wm-verification-binding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--workspace-border, color-mix(in srgb, var(--accent) 36%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 10%, var(--surface)));
+  font-size: 13px;
+}
+
+.wm-verification-binding button {
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wm-verification-binding button:hover {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.wm-navigation-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+}
+
+.wm-navigation-note strong {
+  display: block;
+  font-size: 13px;
+}
+
+.wm-navigation-note p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.wmc-playbooks-slot {
+  width: 100%;
+  max-width: 100%;
+  max-height: min(760px, 84vh);
+  overflow: auto;
+}
+
+.wm-project-blueprints,
+.wm-project-restore {
+  display: grid;
+  gap: 12px;
+}
+
+.wm-project-blueprints h3,
+.wm-project-restore h3 {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.wm-project-blueprints p,
+.wm-project-restore p {
+  font-size: 12.5px;
+  color: var(--subtle);
+  line-height: 1.5;
+}
+
+.desktop-shell.mission-workspace .agent-shell,
+.desktop-shell.mission-workspace.workspace-focus .agent-shell {
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+
+.desktop-shell.mission-workspace .agent-sidebar {
+  display: none;
+}
+
+.desktop-shell.mission-workspace .windows-mission-control {
+  min-height: 0;
+  height: 100%;
+}
+
+.desktop-shell .modal:has(.wm-project-tools) {
+  width: min(1080px, 94vw);
+  max-width: min(1080px, 94vw);
+  padding-top: 52px;
+}
+
+/* Remove harsh full-box browser focus ring when Dialog focuses section.modal programmatically */
+.desktop-shell dialog.modal-shade .modal:focus {
+  outline: none;
+}
+
+.desktop-shell dialog.modal-shade .modal:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: -2px;
+}
+
+@media (max-width: 900px) {
+  .wm-project-tools {
+    width: min(94vw, 900px);
+    height: min(86vh, 760px);
+    grid-template-columns: 204px minmax(0, 1fr);
+  }
+
+  .wm-project-tool-content {
+    padding: 16px;
+  }
+}
+
+.desktop-shell.reduce-motion .wm-project-tool-menu > nav button {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-project-tool-menu > nav button {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,34 @@
+import { randomUUID,createHash } from "node:crypto";
+import { z } from "zod";
+import { windowsExecutionDefaultsSchema,windowsProjectProfileSchema,windowsWorkItemSchema,windowsWorkItemVersionSchema,windowsWorkItemContentSchema,type WindowsWorkItemContent,type WindowsCriterion } from "../shared/windows-workbench";
+import { knowledgeNoteSchema,contextPackSchema,type ContextPack,type KnowledgeNote } from "../shared/windows-context";
+import { migrationGoalContentSchema,migrationPayloadSchema,migrationProjectSchema,migrationRestorePlanSchema,type MigrationDomainsSnapshot,type MigrationPayload,type MigrationRestorePlan } from "../shared/windows-migration";
+import { workbenchFingerprint } from "./windows-workbench-store";
+const digest=z.string().regex(/^[a-f0-9]{64}$/);
+export function portableMigrationSnapshot(source:MigrationDomainsSnapshot,createdAt:number):Omit<MigrationPayload,"sealed">{
+ if(source.issue)throw Error(source.issue);digest.parse(source.revision);const project=source.project,projectId=project.id;
+ if(source.items.some(item=>item.projectId!==projectId)||source.versions.some(version=>!source.items.some(item=>item.id===version.itemId))||source.sealed.some(ref=>ref.projectId!==projectId))throw Error("迁移来源项目引用不一致");
+ const content=(value:unknown)=>migrationGoalContentSchema.parse(windowsWorkItemContentSchema.omit({projectId:true}).parse(value));
+ // Pick named fields; never serialize live process commands, cwd, Scheduler jobs or accounts.
+ const goalContent=(item:WindowsWorkItemContent)=>content({title:item.title,brief:item.brief,scope:item.scope,exclusions:item.exclusions,criteria:item.criteria,steps:item.steps,contextPackIds:item.contextPackIds,priority:item.priority,dueAt:item.dueAt});
+ const defaults=project.defaults;const portableProject=migrationProjectSchema.parse({id:project.id,revision:project.revision,name:project.name,description:project.description,instructions:project.instructions,createdAt:project.createdAt,updatedAt:project.updatedAt,archivedAt:project.archivedAt,defaults:{effort:defaults.effort,sandbox:defaults.sandbox,approvalPolicy:defaults.approvalPolicy,maxConcurrency:defaults.maxConcurrency}});
+ return {format:"codex-relay-project-backup",version:1,sourceFingerprint:source.revision,createdAt,project:portableProject,
+  goals:source.items.map(item=>({id:item.id,revision:item.revision,createdAt:item.createdAt,updatedAt:item.updatedAt,archivedAt:item.archivedAt,content:goalContent(item),
+   versions:source.versions.filter(version=>version.itemId===item.id).map(version=>({id:version.id,revision:version.revision,at:version.at,command:version.command,content:goalContent(version.content),archivedAt:version.archivedAt})),
+   history:item.runs.map(run=>({id:run.id,createdAt:run.createdAt,startedAt:run.startedAt,acceptedAt:run.acceptedAt,state:run.state,fingerprint:run.fingerprint,workItemRevision:run.workItemRevision,projectRevision:run.projectRevision,frozen:goalContent(run.frozen.item),projectName:run.frozen.project.name,projectInstructions:run.frozen.project.instructions,contextFingerprint:run.frozen.context.fingerprint,contextIds:run.frozen.context.ids,
+    reviews:item.reviews.filter(review=>review.runId===run.id),decisions:item.decisions.filter(decision=>decision.runId===run.id)})),decisions:item.decisions.filter(decision=>!decision.runId)})),notes:source.notes,packs:source.packs};
+}
+export function buildMigrationRestorePlan(input:{payload:MigrationPayload;packageId:string;manifestSha256:string;targetCwd:string;targetName:string;requestId:string;createdAt:number;identity?:(source?:string)=>string}):MigrationRestorePlan{
+ const payload=migrationPayloadSchema.parse(input.payload),identities:Record<string,string>={},mint=(source:string)=>input.identity?input.identity(source):randomUUID(),map=(source:string)=>identities[source]??(identities[source]=mint(source)),projectId=map(payload.project.id);
+ const criterion=(value:WindowsCriterion):WindowsCriterion=>({...structuredClone(value),id:map(value.id)});
+ const content=(value:MigrationPayload["goals"][number]["content"]):WindowsWorkItemContent=>windowsWorkItemContentSchema.parse({...structuredClone(value),projectId,criteria:value.criteria.map(criterion),steps:value.steps.map(step=>({...structuredClone(step),id:map(step.id),dependsOn:step.dependsOn.map(map),criteria:step.criteria.map(criterion)})),contextPackIds:value.contextPackIds.map(map)});
+ const note=(value:KnowledgeNote):KnowledgeNote=>knowledgeNoteSchema.parse({...structuredClone(value),id:map(value.id),projectId,workId:value.workId?map(value.workId):undefined,sources:[]});
+ // A transferred snapshot is quoted source material, never a claim about local current files.
+ const pack=(value:ContextPack):ContextPack=>{const notes=value.notes.map(note),converted={...structuredClone(value),id:map(value.id),projectId,notes,origin:"imported" as const};return contextPackSchema.parse({...converted,fingerprint:createHash("sha256").update(JSON.stringify({projectId,title:converted.title,files:converted.files,notes})).digest("hex")});};
+ const project=windowsProjectProfileSchema.parse({id:projectId,revision:1,name:input.targetName,cwd:input.targetCwd,description:payload.project.description,instructions:payload.project.instructions,defaults:windowsExecutionDefaultsSchema.parse({...payload.project.defaults,model:"",bucket:"codex"}),createdAt:input.createdAt,updatedAt:input.createdAt});
+ const items=payload.goals.map(goal=>windowsWorkItemSchema.parse({...content(goal.content),id:map(goal.id),revision:Math.max(1,goal.revision),createdAt:input.createdAt,updatedAt:input.createdAt,archivedAt:goal.archivedAt?input.createdAt:undefined,runs:[],reviews:[],decisions:goal.decisions.map(decision=>({...structuredClone(decision),id:map(decision.id),runId:undefined}))}));
+ const versions=payload.goals.flatMap(goal=>goal.versions.map(version=>windowsWorkItemVersionSchema.parse({...version,id:map(version.id),itemId:map(goal.id),content:content(version.content)})));
+ const notes=payload.notes.map(note),packs=payload.packs.map(pack),mapping={project:{source:payload.project.id,target:projectId},goals:payload.goals.map(goal=>({source:goal.id,target:map(goal.id)})),identities};
+ const plan=migrationRestorePlanSchema.parse({requestId:input.requestId,sourcePackageId:input.packageId,sourceManifestSha256:input.manifestSha256,sourceProjectId:payload.project.id,createdAt:input.createdAt,targetCwd:input.targetCwd,targetName:input.targetName,mapping,project,items,versions,notes,packs,historyFingerprint:workbenchFingerprint(payload.goals.map(goal=>({id:goal.id,history:goal.history,versions:goal.versions})))});
+ const values=Object.values(plan.mapping.identities);if(new Set(values).size!==values.length||values.some(value=>value in identities))throw Error("迁移身份映射发生冲突");return plan;
+}

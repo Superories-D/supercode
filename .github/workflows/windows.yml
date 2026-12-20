@@ -1,0 +1,51 @@
+name: Windows checks and installers
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run check:windows
+      - name: Parse PowerShell helpers without executing them
+        shell: pwsh
+        run: |
+          Get-ChildItem scripts/windows/*.ps1 | ForEach-Object {
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$parseErrors) | Out-Null
+            if ($parseErrors) { throw ($parseErrors | Out-String) }
+          }
+      - name: Verify goal workspace with real durable services and isolated workers
+        run: npm run qa:windows:ui
+      - name: Verify native Windows ownership, ACL, and DPAPI in an isolated profile
+        run: npm run qa:windows:native
+      - run: npm run package:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - run: npm run verify:windows:release
+      - run: npm run package:source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Supercode-Windows
+          path: |
+            release/*.exe
+            release/*-SHA256SUMS.txt
+            release/*-provenance.json
+            release/*-verification.json
+            release/*-Source-*.zip
+            release/*.zip.sha256
+            qa-output/windows-native-release.json
+            qa-output/windows-mission-ui.json
+            qa-output/windows-mission-*.png
+          if-no-files-found: error

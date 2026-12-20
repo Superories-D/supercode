@@ -1,0 +1,494 @@
+.wwa-entry {
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.wwa-dialog {
+  --wwa-card-bg: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  --wwa-input-bg: color-mix(in srgb, var(--bg) 72%, var(--control));
+  --wwa-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.5);
+  --wwa-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%239898a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  width: min(940px, 92vw);
+  max-width: 100%;
+  padding: 22px 24px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.desktop-shell[data-color-scheme="light"] .wwa-dialog {
+  --wwa-card-bg: color-mix(in srgb, var(--surface) 92%, #ffffff);
+  --wwa-input-bg: color-mix(in srgb, var(--bg) 82%, var(--chrome));
+  --wwa-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 6px 20px -14px rgba(15, 23, 42, 0.12);
+  --wwa-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%235a5a66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.wwa-dialog * {
+  box-sizing: border-box;
+}
+
+.wwa-dialog :is(h2, h3, h4, p) {
+  margin-top: 0;
+}
+
+.wwa-dialog h2 {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.wwa-dialog h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.wwa-dialog h4 {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.wwa-heading,
+.wwa-section-title,
+.wwa-record > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.wwa-heading > div,
+.wwa-section-title > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.wwa-heading p,
+.wwa-section-title p,
+.wwa-muted,
+.wwa-record small {
+  color: var(--subtle);
+}
+
+.wwa-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.wwa-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 76%, var(--bg));
+  margin: 12px 0 18px;
+  max-width: 100%;
+}
+
+.desktop-shell .modal .wwa-dialog button,
+.desktop-shell .wwa-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.desktop-shell .modal .wwa-tabs button {
+  min-height: 29px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--subtle);
+}
+
+.desktop-shell .modal .wwa-dialog button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.desktop-shell .modal .wwa-dialog button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.desktop-shell .modal .wwa-dialog .wwa-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent));
+  color: #ffffff;
+  border-color: color-mix(in srgb, var(--accent) 78%, #000000);
+  font-weight: 600;
+}
+
+.desktop-shell .modal .wwa-tabs button[aria-current="page"] {
+  background: var(--wwa-card-bg);
+  color: var(--text);
+  border-color: var(--workspace-border, var(--strong-line));
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+.wwa-dialog fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.wwa-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-block: 10px;
+  font-size: 12px;
+  color: var(--subtle);
+  font-weight: 500;
+}
+
+.desktop-shell .modal .wwa-dialog :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--wwa-input-bg);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.desktop-shell .modal .wwa-dialog select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: var(--wwa-chevron);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.wwa-dialog textarea {
+  resize: vertical;
+  max-height: 45vh;
+}
+
+.wwa-dialog :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wwa-dialog label.wwa-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.desktop-shell .modal .wwa-dialog input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.wwa-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wwa-filter > input {
+  flex: 1 1 240px;
+}
+
+.wwa-source-list {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--wwa-card-bg);
+  max-height: 310px;
+  overflow: auto;
+  margin-block: 12px;
+}
+
+.wwa-dialog .wwa-source {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  color: var(--text);
+}
+
+.wwa-source:last-child {
+  border-bottom: 0;
+}
+
+.wwa-source > span:first-of-type {
+  min-width: 0;
+  flex: 1;
+}
+
+.wwa-source strong,
+.wwa-source small,
+.wwa-source code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.wwa-source small,
+.wwa-source code {
+  color: var(--subtle);
+  font-size: 11px;
+}
+
+.wwa-status,
+.wwa-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--control) 75%, var(--surface));
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.wwa-status.open {
+  color: var(--accent);
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 44%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, transparent));
+}
+
+.wwa-facts {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 7px 15px;
+  border: 1px solid var(--line);
+  background: var(--wwa-card-bg);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.wwa-facts dt {
+  color: var(--subtle);
+}
+
+.wwa-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.wwa-alert,
+.wwa-pending,
+.wwa-notice {
+  padding: 12px 14px;
+  margin-block: 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--wwa-card-bg);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.wwa-alert.error {
+  border-left-color: #ef4444;
+  background: color-mix(in srgb, #ef4444 9%, var(--wwa-card-bg));
+}
+
+.wwa-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.wwa-summary,
+.wwa-record,
+.wwa-blocker {
+  padding: 14px;
+  margin-block: 12px;
+  border: 1px solid var(--line);
+  background: var(--wwa-card-bg);
+  box-shadow: var(--wwa-shadow);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.wwa-blocker.hard {
+  border-left: 3px solid #ef4444;
+}
+
+.wwa-blocker > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.wwa-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wwa-split > section {
+  min-width: 0;
+  padding: 12px;
+  background: color-mix(in srgb, var(--surface) 74%, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.wwa-dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 11.5px;
+  line-height: 1.6;
+  max-height: 320px;
+  overflow: auto;
+  margin: 10px 0;
+  user-select: text;
+}
+
+.wwa-dialog details {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.wwa-dialog summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.wwa-diffs summary {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.wwa-diffs summary code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wwa-close-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.wwa-close-stats > span {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--wwa-card-bg);
+  border-radius: 10px;
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.wwa-close-stats strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.wwa-empty {
+  padding: 25px 16px;
+  text-align: center;
+  color: var(--subtle);
+}
+
+.wwa-buttons,
+.wwa-dialog footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.wwa-dialog footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .wwa-dialog {
+    padding: 16px;
+  }
+
+  .wwa-split {
+    grid-template-columns: 1fr;
+  }
+
+  .wwa-heading {
+    flex-wrap: wrap;
+  }
+
+  .wwa-facts {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .wwa-facts dd {
+    margin-bottom: 8px;
+  }
+
+  .wwa-source .wwa-tag {
+    max-width: 90px;
+    white-space: normal;
+  }
+}
+
+.desktop-shell.reduce-motion .wwa-dialog * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wwa-dialog * {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .desktop-shell .modal .wwa-dialog select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 10px;
+  }
+}

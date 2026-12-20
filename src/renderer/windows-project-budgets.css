@@ -1,0 +1,49 @@
+.wpb-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.wpb-metrics > div {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  border-radius: 12px;
+  padding: 13px 14px;
+  min-width: 0;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+.wpb-metrics strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.wpb-metrics span {
+  color: var(--subtle);
+  font-size: 11.5px;
+}
+
+.wpb-dialog .wwa-tabs > button:last-child {
+  margin-left: auto;
+}
+
+.wpb-dialog label small {
+  color: var(--subtle);
+  font-weight: 400;
+}
+
+.wpb-recovery {
+  margin-block: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  .wpb-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=Supercode headless task supervisor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=supercode
+Group=supercode
+WorkingDirectory=/opt/supercode
+StateDirectory=supercode
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/node /opt/supercode/dist/server/main.cjs --data-dir /var/lib/supercode --http-port 7899 --workspace /srv/projects
+Restart=on-failure
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=120
+SendSIGKILL=no
+
+[Install]
+WantedBy=multi-user.target

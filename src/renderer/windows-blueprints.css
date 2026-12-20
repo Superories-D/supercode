@@ -1,0 +1,631 @@
+.desktop-shell .modal:has(.wbp-dialog) {
+  width: min(1144px, calc(100vw - 40px));
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.wbp-dialog {
+  --wbp-card-bg: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  --wbp-input-bg: color-mix(in srgb, var(--bg) 72%, var(--control));
+  --wbp-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.5);
+  --wbp-warning: #dbb879;
+  --wbp-error: #ef9f9f;
+  --wbp-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%239898a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  width: 1100px;
+  max-width: 100%;
+  display: grid;
+  gap: 18px;
+  padding-top: 8px;
+  color: var(--text);
+  min-width: 0;
+}
+
+.desktop-shell[data-color-scheme="light"] .wbp-dialog {
+  --wbp-card-bg: color-mix(in srgb, var(--surface) 92%, #ffffff);
+  --wbp-input-bg: color-mix(in srgb, var(--bg) 82%, var(--chrome));
+  --wbp-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 6px 20px -14px rgba(15, 23, 42, 0.12);
+  --wbp-warning: #805900;
+  --wbp-error: #a12633;
+  --wbp-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%235a5a66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.wbp-dialog button,
+.wbp-dialog input,
+.wbp-dialog select,
+.wbp-dialog textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.wbp-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: normal;
+  text-align: left;
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.wbp-dialog button:hover:not(:disabled) {
+  border-color: var(--strong-line, var(--line));
+  background: var(--hover);
+}
+
+.wbp-dialog button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wbp-dialog :is(button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wbp-dialog code {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 11px;
+}
+
+.wbp-header,
+.wbp-facts > header,
+.wbp-preview > header,
+.wbp-history > header,
+.wbp-intent > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.wbp-header {
+  padding-right: 22px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wbp-header h2 {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 4px 0 8px;
+}
+
+.wbp-header p {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.wbp-intro,
+.wbp-empty,
+.wbp-caption {
+  color: var(--subtle);
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.wbp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.wbp-facts,
+.wbp-author,
+.wbp-preview,
+.wbp-intent {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--wbp-card-bg);
+  box-shadow: var(--wbp-shadow);
+  min-width: 0;
+}
+
+.wbp-facts {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.wbp-dialog h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.wbp-facts > header h3,
+.wbp-history > header h3 {
+  margin: 0;
+}
+
+.wbp-dialog h4 {
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.wbp-fact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.wbp-fact-grid div {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  min-width: 0;
+}
+
+.wbp-fact-grid small {
+  display: block;
+  color: var(--subtle);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.wbp-fact-grid strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wbp-source {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.wbp-source small {
+  color: var(--subtle);
+  font-size: 11px;
+}
+
+.wbp-dialog details > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--subtle);
+  list-style: none;
+}
+
+.wbp-dialog details > summary::before {
+  content: "›";
+  font-size: 16px;
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.wbp-dialog details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.wbp-git {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.wbp-git span {
+  flex-basis: 100%;
+  color: var(--subtle);
+  line-height: 1.5;
+}
+
+.wbp-kinds {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+.wbp-kinds legend {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.wbp-kinds label {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  cursor: pointer;
+}
+
+.wbp-kinds label[data-selected="true"] {
+  border-color: var(--workspace-border, var(--accent));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 10%, var(--surface)));
+}
+
+.wbp-kinds label[data-disabled="true"] {
+  opacity: 0.6;
+}
+
+.wbp-kinds input {
+  margin-top: 2px;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+}
+
+.wbp-kinds strong {
+  font-size: 12.5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.wbp-kinds strong small {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.wbp-kinds p {
+  font-size: 11.5px;
+  color: var(--subtle);
+  line-height: 1.55;
+  margin: 5px 0 0;
+}
+
+.wbp-author fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.wbp-dialog form > label,
+.wbp-author label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.wbp-author input,
+.wbp-author textarea,
+.wbp-author select,
+.wbp-intent textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 11px;
+  background: var(--wbp-input-bg);
+  color: var(--text);
+  font-size: 12.5px;
+  box-sizing: border-box;
+}
+
+.wbp-author select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: var(--wbp-chevron);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.wbp-author textarea,
+.wbp-intent textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.wbp-author form > .wbp-primary {
+  margin-top: 16px;
+  width: 100%;
+}
+
+.wbp-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent)) !important;
+  color: #ffffff !important;
+  border-color: color-mix(in srgb, var(--accent) 78%, #000000) !important;
+  font-weight: 600 !important;
+}
+
+.wbp-warning,
+.wbp-error,
+.wbp-notice {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.wbp-warning {
+  background: color-mix(in srgb, var(--wbp-warning) 9%, var(--wbp-card-bg));
+  border-color: color-mix(in srgb, var(--wbp-warning) 45%, var(--line));
+}
+
+.wbp-error {
+  color: var(--wbp-error);
+  border-color: color-mix(in srgb, var(--wbp-error) 45%, var(--line));
+  background: color-mix(in srgb, var(--wbp-error) 9%, var(--wbp-card-bg));
+}
+
+.wbp-notice {
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 50%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 9%, var(--wbp-card-bg)));
+}
+
+.wbp-warning div,
+.wbp-intent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wbp-preview {
+  display: grid;
+  gap: 12px;
+}
+
+.wbp-preview p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.wbp-preview ul {
+  padding-left: 20px;
+  margin: 3px 0;
+}
+
+.wbp-preview li {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.wbp-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--subtle);
+  font-size: 11.5px;
+}
+
+.wbp-plan {
+  display: grid;
+  gap: 10px;
+}
+
+.wbp-plan article {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px;
+  background: color-mix(in srgb, var(--surface) 74%, var(--bg));
+}
+
+.wbp-plan article > header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.wbp-plan header b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 14%, transparent));
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.wbp-plan header h4 {
+  flex: 1;
+  margin: 0;
+}
+
+.wbp-plan header span {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.wbp-plan article > p {
+  font-size: 11px;
+  margin: 7px 0;
+  color: var(--subtle);
+}
+
+.wbp-dialog pre {
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  font-size: 11.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--wbp-input-bg);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.wbp-history {
+  display: grid;
+  gap: 12px;
+}
+
+.wbp-history-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wbp-history-list button {
+  display: grid;
+  justify-content: stretch;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.wbp-history-list button[aria-pressed="true"] {
+  border-color: var(--workspace-border, var(--accent));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 10%, var(--surface)));
+}
+
+.wbp-history-list strong {
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.wbp-history-list span,
+.wbp-history-list time {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.wbp-intent {
+  display: grid;
+  gap: 12px;
+}
+
+.wbp-intent > header span {
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.wbp-intent form {
+  display: grid;
+  gap: 10px;
+}
+
+.wbp-working {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--subtle);
+  font-size: 12px;
+  margin: 0;
+}
+
+@media (max-width: 1050px) {
+  .wbp-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wbp-history-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .wbp-history-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wbp-header,
+  .wbp-facts > header,
+  .wbp-preview > header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .wbp-fact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wbp-facts,
+  .wbp-author,
+  .wbp-preview,
+  .wbp-intent {
+    padding: 13px;
+  }
+
+  .wbp-header h2 {
+    font-size: 19px;
+  }
+}
+
+.desktop-shell.reduce-motion .wbp-dialog details > summary::before,
+.desktop-shell.reduce-motion .wbp-dialog button {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wbp-dialog details > summary::before,
+  .wbp-dialog button {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .wbp-dialog :is(button, input, select, textarea, article),
+  .wbp-warning,
+  .wbp-error,
+  .wbp-notice {
+    border: 1px solid CanvasText;
+  }
+
+  .wbp-dialog select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 10px;
+  }
+
+  .wbp-primary {
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  .wbp-dialog :is(button, input, textarea, select, summary):focus-visible {
+    outline-color: Highlight;
+  }
+}

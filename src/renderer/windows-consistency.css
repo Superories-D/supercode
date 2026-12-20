@@ -1,0 +1,439 @@
+.wco-page {
+  --wco-card-bg: color-mix(in srgb, var(--surface) 88%, var(--chrome));
+  --wco-input-bg: color-mix(in srgb, var(--bg) 72%, var(--control));
+  --wco-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.5);
+
+  padding: 22px 24px;
+  color: var(--text);
+  min-width: 0;
+}
+
+.desktop-shell[data-color-scheme="light"] .wco-page {
+  --wco-card-bg: color-mix(in srgb, var(--surface) 92%, #ffffff);
+  --wco-input-bg: color-mix(in srgb, var(--bg) 82%, var(--chrome));
+  --wco-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 6px 20px -14px rgba(15, 23, 42, 0.12);
+}
+
+.wco-page > header {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wco-page > header > div > p {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.wco-page h2 {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.wco-page h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.wco-page > header span,
+.wco-page p,
+.wco-page small {
+  color: var(--subtle);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.wco-page button,
+.wco-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 84%, var(--surface));
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.wco-page button:hover:not(:disabled),
+.wco-dialog button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--strong-line);
+}
+
+.wco-page button:disabled,
+.wco-dialog button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wco-page .wco-primary,
+.wco-dialog .wco-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff), var(--accent));
+  border-color: color-mix(in srgb, var(--accent) 78%, #000000);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.wco-error,
+.wco-warning,
+.wco-notice {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin-bottom: 14px;
+}
+
+.wco-error {
+  background: color-mix(in srgb, #ef4444 10%, var(--wco-card-bg));
+  border: 1px solid color-mix(in srgb, #ef4444 42%, var(--line));
+}
+
+.wco-warning {
+  background: color-mix(in srgb, #f59e0b 10%, var(--wco-card-bg));
+  border: 1px solid color-mix(in srgb, #f59e0b 40%, var(--line));
+}
+
+.wco-notice {
+  border: 1px solid var(--workspace-border, color-mix(in srgb, var(--accent) 40%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 9%, var(--wco-card-bg)));
+}
+
+.wco-restart,
+.wco-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--wco-card-bg);
+  box-shadow: var(--wco-shadow);
+  border-radius: 12px;
+  margin: 14px 0;
+}
+
+.wco-restart > div,
+.wco-summary > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.wco-restart strong {
+  font-size: 13.5px;
+}
+
+.wco-restart p,
+.wco-summary h3 {
+  margin: 4px 0 0;
+}
+
+.wco-summary[data-state="passed"] > svg {
+  color: var(--accent);
+}
+
+.wco-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.wco-issues,
+.wco-source-list {
+  border: 1px solid var(--line);
+  background: var(--wco-card-bg);
+  box-shadow: var(--wco-shadow);
+  border-radius: 12px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.wco-issues > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.wco-issues label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.wco-issues input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.wco-issues article {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.wco-issues article > span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+.wco-issues article[data-severity="blocked"] > span {
+  color: #f87171;
+}
+
+.desktop-shell[data-color-scheme="light"] .wco-issues article > span {
+  color: #b45309;
+}
+
+.desktop-shell[data-color-scheme="light"] .wco-issues article[data-severity="blocked"] > span {
+  color: #dc2626;
+}
+
+.wco-page code,
+.wco-dialog dd {
+  font-family: var(--code-font, "Cascadia Mono", Consolas, monospace);
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.wco-issues code {
+  display: block;
+  color: var(--subtle);
+  margin: 6px 0;
+}
+
+.wco-source-list article {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.wco-source-list article:last-child {
+  border-bottom: 0;
+}
+
+.wco-source-list article > div {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.wco-source-list article > div > span {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.wco-source-list p {
+  font-size: 11.5px;
+  margin: 4px 0 0;
+}
+
+.wco-empty {
+  text-align: center;
+  padding: 32px 18px;
+  line-height: 1.7;
+  color: var(--subtle);
+}
+
+.wco-ledgers {
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  background: var(--wco-card-bg);
+  box-shadow: var(--wco-shadow);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.wco-ledgers > header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--chrome) 65%, var(--surface));
+}
+
+.wco-ledgers h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.wco-ledgers > article {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.5fr) minmax(130px, 0.8fr) minmax(120px, 0.8fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wco-ledgers > article:last-child {
+  border-bottom: 0;
+}
+
+.wco-ledgers article > div {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  min-width: 0;
+}
+
+.wco-ledgers code {
+  color: var(--subtle);
+}
+
+.wco-repairs summary {
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wco-repairs article {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--wco-card-bg);
+  border-radius: 10px;
+}
+
+.wco-repairs article header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.wco-repairs code,
+.wco-repairs small {
+  display: block;
+  margin: 6px 0;
+}
+
+.wco-dialog {
+  padding: 24px;
+  max-width: 680px;
+  color: var(--text);
+}
+
+.wco-dialog p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--subtle);
+}
+
+.wco-dialog dl {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: color-mix(in srgb, var(--surface) 75%, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.wco-dialog dt {
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+.wco-dialog dd {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+}
+
+.wco-dialog label {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  margin: 14px 0;
+}
+
+.wco-dialog textarea {
+  font: inherit;
+  resize: vertical;
+  min-width: 0;
+  background: color-mix(in srgb, var(--bg) 72%, var(--control));
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.wco-dialog textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.wco-dialog .wco-ack {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.6;
+}
+
+.wco-page :focus-visible,
+.wco-dialog :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 850px) {
+  .wco-page {
+    padding: 16px;
+  }
+
+  .wco-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .wco-ledgers > article {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wco-ledgers > article > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .wco-page > header,
+  .wco-restart,
+  .wco-summary {
+    flex-wrap: wrap;
+  }
+}
+
+.desktop-shell.reduce-motion .wco-page *,
+.desktop-shell.reduce-motion .wco-dialog * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wco-page *,
+  .wco-dialog * {
+    transition: none !important;
+  }
+}

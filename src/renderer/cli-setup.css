@@ -1,0 +1,112 @@
+.cli-setup-notice,
+.desktop-shell .cli-setup-notice {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  max-width: min(440px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 11px;
+  align-items: start;
+  padding: 13px 15px;
+  border-radius: 13px;
+  border: 1px solid var(--workspace-border, color-mix(in srgb, var(--accent) 32%, var(--line)));
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  color: var(--text);
+  box-shadow:
+    0 18px 40px color-mix(in srgb, #000 28%, transparent),
+    0 2px 8px color-mix(in srgb, #000 10%, transparent);
+}
+
+.cli-setup-notice[role="alert"],
+.desktop-shell .cli-setup-notice[role="alert"] {
+  border-color: color-mix(in srgb, #e15c5c 45%, var(--line));
+  background: color-mix(in srgb, #e15c5c 10%, var(--surface));
+}
+
+.cli-setup-notice > svg {
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.cli-setup-notice[role="alert"] > svg {
+  color: #e15c5c;
+}
+
+.cli-setup-notice > svg.spin {
+  animation: cli-setup-spin 1s linear infinite;
+}
+
+@keyframes cli-setup-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cli-setup-notice > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cli-setup-notice strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.cli-setup-notice p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--subtle);
+}
+
+.cli-setup-notice details {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.cli-setup-notice details summary {
+  cursor: pointer;
+  color: var(--subtle);
+}
+
+.cli-setup-notice pre {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11px;
+  max-height: 120px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cli-setup-notice > button,
+.desktop-shell .cli-setup-notice > button {
+  grid-column: 2;
+  justify-self: start;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.cli-setup-notice > button:hover:not(:disabled) {
+  border-color: var(--strong-line, var(--line));
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, var(--surface)));
+}

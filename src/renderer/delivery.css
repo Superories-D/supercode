@@ -1,0 +1,291 @@
+.delivery-summary,
+.desktop-shell .delivery-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--workspace-border, color-mix(in srgb, var(--accent) 28%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 10%, var(--surface)));
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.delivery-summary:hover,
+.desktop-shell .delivery-summary:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+
+.delivery-dialog,
+.desktop-shell .modal .delivery-dialog {
+  display: grid;
+  gap: 12px;
+  color: var(--text);
+}
+
+.delivery-dialog > h2,
+.desktop-shell .modal .delivery-dialog > h2 {
+  margin: 0;
+  padding-right: 40px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.delivery-dialog > p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.delivery-dialog .delivery-help {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 60%, var(--bg));
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.45;
+  display: grid;
+  gap: 4px;
+}
+
+.delivery-dialog .delivery-workspace,
+.delivery-dialog code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.delivery-dialog [role="alert"],
+.delivery-dialog [role="status"] {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  border: 1px solid var(--workspace-border, var(--line));
+  background: var(--workspace-tint, var(--surface));
+}
+
+.delivery-dialog [role="alert"] {
+  border-color: color-mix(in srgb, #e15c5c 42%, var(--line));
+  background: color-mix(in srgb, #e15c5c 10%, var(--surface));
+  color: color-mix(in srgb, #e15c5c 85%, var(--text));
+}
+
+.delivery-dialog fieldset,
+.desktop-shell .modal .delivery-dialog fieldset {
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 58%, var(--bg));
+  display: grid;
+  gap: 10px;
+}
+
+.delivery-dialog fieldset legend {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.delivery-dialog .delivery-check,
+.desktop-shell .modal .delivery-dialog .delivery-check {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+@media (max-width: 620px) {
+  .delivery-dialog .delivery-check,
+  .desktop-shell .modal .delivery-dialog .delivery-check {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.delivery-dialog .delivery-check label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--subtle);
+  min-width: 0;
+}
+
+.delivery-dialog .delivery-check label:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.delivery-dialog .delivery-check input,
+.desktop-shell .modal .delivery-dialog .delivery-check input,
+.delivery-dialog .delivery-check textarea,
+.desktop-shell .modal .delivery-dialog .delivery-check textarea,
+.delivery-dialog .delivery-actions select,
+.desktop-shell .modal .delivery-dialog .delivery-actions select {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--bg));
+  color: var(--text);
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+.delivery-dialog .delivery-check input,
+.delivery-dialog .delivery-actions select {
+  height: 34px;
+}
+
+.delivery-dialog .delivery-check textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.delivery-dialog .delivery-remove,
+.desktop-shell .modal .delivery-dialog .delivery-remove {
+  grid-column: 1 / -1;
+  justify-self: end;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, #e15c5c 35%, var(--line));
+  background: color-mix(in srgb, #e15c5c 8%, var(--surface));
+  color: color-mix(in srgb, #e15c5c 85%, var(--text));
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.delivery-dialog .delivery-actions,
+.desktop-shell .modal .delivery-dialog .delivery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.delivery-dialog .delivery-actions select {
+  width: auto;
+  min-width: 170px;
+  flex: 1 1 170px;
+}
+
+.delivery-dialog .delivery-actions button,
+.desktop-shell .modal .delivery-dialog .delivery-actions button {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.delivery-dialog .delivery-actions button:hover:not(:disabled) {
+  border-color: var(--strong-line, var(--line));
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, var(--surface)));
+}
+
+.delivery-dialog fieldset .delivery-actions button:last-child {
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 34%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 13%, var(--surface)));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.delivery-dialog .delivery-results,
+.desktop-shell .modal .delivery-dialog .delivery-results {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 60%, var(--bg));
+  padding: 13px;
+  display: grid;
+  gap: 9px;
+}
+
+.delivery-dialog .delivery-results h3 {
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 9px;
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+
+.delivery-dialog .delivery-results h3[data-status="passed"],
+.delivery-dialog .delivery-results article[data-status="passed"] {
+  border-left: 3px solid #2da66b;
+}
+
+.delivery-dialog .delivery-results h3[data-status="failed"],
+.delivery-dialog .delivery-results article[data-status="failed"] {
+  border-left: 3px solid #e15c5c;
+}
+
+.delivery-dialog .delivery-results h3[data-status="unverified"],
+.delivery-dialog .delivery-results article[data-status="unverified"] {
+  border-left: 3px solid #d89624;
+}
+
+.delivery-dialog .delivery-results > p {
+  margin: 0;
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+.delivery-dialog .delivery-results article {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 10px 12px;
+  display: grid;
+  gap: 5px;
+}
+
+.delivery-dialog .delivery-results article p,
+.delivery-dialog .delivery-results article span {
+  margin: 0;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.delivery-dialog .delivery-results details summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.delivery-dialog .delivery-results details p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--subtle);
+}

@@ -1,0 +1,1124 @@
+/*
+ * Settings is a quiet utility surface. It deliberately uses the shared
+ * appearance tokens so a saved custom theme remains a first-class theme.
+ */
+.desktop-shell .feature-page.settings-page.studio-page {
+  --settings-action: var(--action, var(--accent));
+  --settings-on-action: var(--on-action, #ffffff);
+  --settings-tint: var(--tint, color-mix(in srgb, var(--accent) 12%, transparent));
+  --settings-soft: color-mix(in srgb, var(--surface) 86%, var(--bg));
+  --settings-control: color-mix(in srgb, var(--control) 88%, var(--surface));
+  --settings-positive: #38a779;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.desktop-shell .feature-page.settings-page .feature-header {
+  min-height: 52px;
+  height: 52px;
+  padding: 0 24px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.desktop-shell .feature-page.settings-page .feature-header > button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--subtle);
+  display: inline-grid;
+  place-items: center;
+}
+
+.desktop-shell .feature-page.settings-page .feature-header > button:hover {
+  border-color: var(--line);
+  background: var(--hover);
+  color: var(--text);
+}
+
+.desktop-shell .feature-page.settings-page .feature-layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: 0;
+  background: var(--bg);
+}
+
+.desktop-shell .feature-page.settings-page .settings-nav {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 18px 12px 13px;
+  gap: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--line);
+  background: var(--sidebar);
+}
+
+.desktop-shell .feature-page.settings-page .settings-nav > button {
+  position: relative;
+  min-height: 37px;
+  padding: 8px 10px;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.desktop-shell .feature-page.settings-page .settings-nav > button > svg {
+  color: var(--muted);
+  stroke-width: 1.8;
+}
+
+.desktop-shell .feature-page.settings-page .settings-nav > button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.desktop-shell .feature-page.settings-page .settings-nav > button.selected {
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--line));
+  background: var(--settings-tint);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.desktop-shell .feature-page.settings-page .settings-nav > button.selected::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  width: 3px;
+  height: 18px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.desktop-shell .feature-page.settings-page .settings-nav > button.selected > svg {
+  color: var(--accent);
+}
+
+.desktop-shell .feature-page.settings-page .settings-nav .settings-nav-spacer {
+  min-height: 22px;
+}
+
+.desktop-shell .feature-page.settings-page .feature-main.settings-main {
+  width: min(100%, 1080px);
+  max-width: none;
+  justify-self: center;
+  padding: 38px clamp(30px, 5.5vw, 76px) 64px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.desktop-shell .feature-page.settings-page .settings-main > h1,
+.desktop-shell .feature-page.settings-page .feature-title h1 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 30px;
+  font-weight: 660;
+  letter-spacing: -0.035em;
+  line-height: 1.17;
+}
+
+.desktop-shell .feature-page.settings-page .feature-title {
+  align-items: flex-start;
+  margin: 0 0 26px;
+}
+
+.desktop-shell .feature-page.settings-page .feature-title > div {
+  min-width: 0;
+}
+
+.desktop-shell .feature-page.settings-page .feature-title p,
+.desktop-shell .feature-page.settings-page .settings-intro {
+  max-width: 660px;
+  margin: 0;
+  color: var(--subtle);
+  font-size: 13px;
+  line-height: 1.68;
+}
+
+.desktop-shell .feature-page.settings-page .settings-intro {
+  margin: -2px 0 25px;
+}
+
+.desktop-shell .feature-page.settings-page .settings-group {
+  margin: 21px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.desktop-shell .feature-page.settings-page .studio-setting-row,
+.desktop-shell .feature-page.settings-page .settings-group .studio-setting-row {
+  min-height: 78px;
+  margin: 0;
+  padding: 17px 20px;
+  gap: 28px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 140ms ease;
+}
+
+.desktop-shell .feature-page.settings-page .studio-setting-row:last-child,
+.desktop-shell .feature-page.settings-page .settings-group .studio-setting-row:last-child {
+  border-bottom: 0;
+}
+
+.desktop-shell .feature-page.settings-page .studio-setting-row:hover {
+  background: color-mix(in srgb, var(--hover) 78%, transparent);
+}
+
+.desktop-shell .feature-page.settings-page .setting-row strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+
+.desktop-shell .feature-page.settings-page .setting-row p {
+  max-width: 540px;
+  margin: 4px 0 0;
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.desktop-shell .feature-page.settings-page .setting-row > div:last-child {
+  min-width: 108px;
+  text-align: right;
+}
+
+.desktop-shell .feature-page.settings-page :is(.setting-row select, .setting-row input:not([type="range"]):not([type="color"])) {
+  min-height: 34px;
+  max-width: 260px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--settings-control);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.desktop-shell .feature-page.settings-page :is(.setting-row select, .setting-row input:not([type="range"]):not([type="color"])):hover,
+.desktop-shell .feature-page.settings-page :is(.settings-field input, .account-connect-actions input):hover {
+  border-color: var(--strong-line);
+}
+
+.desktop-shell .feature-page.settings-page :is(.setting-row select, .setting-row input:not([type="range"]):not([type="color"]), .settings-field input, .account-connect-actions input, .personal-instructions):focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.desktop-shell .feature-page.settings-page .settings-info {
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
+  border-radius: 10px;
+  background: var(--settings-tint);
+  color: var(--subtle);
+}
+
+.desktop-shell .feature-page.settings-page .settings-info > svg {
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.desktop-shell .feature-page.settings-page .settings-info strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.desktop-shell .feature-page.settings-page .settings-info p {
+  margin: 4px 0 0;
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.62;
+}
+
+.desktop-shell .feature-page.settings-page .settings-deep-link {
+  min-height: 48px;
+  padding: 13px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.desktop-shell .feature-page.settings-page .settings-deep-link:hover {
+  background: transparent;
+  color: var(--text);
+}
+
+.desktop-shell .feature-page.settings-page .settings-deep-link > svg {
+  color: var(--muted);
+  transition: color 140ms ease, transform 140ms ease;
+}
+
+.desktop-shell .feature-page.settings-page .settings-deep-link:hover > svg {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+.desktop-shell .feature-page.settings-page .solid-button {
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid var(--settings-action);
+  border-radius: 8px;
+  background: var(--settings-action);
+  color: var(--settings-on-action);
+  font-size: 12px;
+  font-weight: 650;
+  box-shadow: none;
+}
+
+.desktop-shell .feature-page.settings-page .solid-button:hover:not(:disabled) {
+  border-color: var(--settings-action);
+  background: color-mix(in srgb, var(--settings-action) 89%, var(--text));
+  color: var(--settings-on-action);
+}
+
+.desktop-shell .feature-page.settings-page .solid-button:focus-visible,
+.desktop-shell .feature-page.settings-page button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.desktop-shell .feature-page.settings-page .settings-toggle {
+  width: 40px;
+  min-width: 40px;
+  height: 23px;
+  padding: 3px;
+  border: 1px solid var(--strong-line);
+  border-radius: 99px;
+  background: var(--control);
+  box-shadow: none;
+}
+
+.desktop-shell .feature-page.settings-page .settings-toggle:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--settings-control);
+}
+
+.desktop-shell .feature-page.settings-page .settings-toggle i {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  background: var(--subtle);
+  box-shadow: none;
+  transform: translateX(0);
+}
+
+.desktop-shell .feature-page.settings-page .settings-toggle.on {
+  border-color: var(--settings-action);
+  background: var(--settings-action);
+}
+
+.desktop-shell .feature-page.settings-page .settings-toggle.on i {
+  background: var(--settings-on-action);
+  transform: translateX(17px);
+}
+
+.desktop-shell .feature-page.settings-page .theme-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 170px));
+  gap: 10px;
+  margin: 0 0 22px;
+}
+
+.desktop-shell .feature-page.settings-page .theme-choices > button {
+  width: auto;
+  min-width: 0;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: none;
+  text-align: left;
+}
+
+.desktop-shell .feature-page.settings-page .theme-choices > button:hover:not(:disabled) {
+  border-color: var(--strong-line);
+  background: var(--hover);
+}
+
+.desktop-shell .feature-page.settings-page .theme-choices > button.selected {
+  border-color: var(--accent);
+  background: var(--settings-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.desktop-shell .feature-page.settings-page .theme-choices > button > span {
+  min-height: 28px;
+  padding: 9px 3px 1px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 560;
+}
+
+.desktop-shell .feature-page.settings-page .theme-choices > button > span > svg:first-child {
+  color: var(--subtle);
+}
+
+.desktop-shell .feature-page.settings-page .theme-choices > button.selected > span > svg:first-child,
+.desktop-shell .feature-page.settings-page .theme-choices > button > span > svg:last-child {
+  color: var(--accent);
+}
+
+.desktop-shell .feature-page.settings-page .theme-miniature {
+  height: 68px;
+  padding: 11px;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-left-width: 28px;
+  border-radius: 7px;
+  background: #171b20;
+}
+
+.desktop-shell .feature-page.settings-page .theme-miniature.dark {
+  background: #151a20;
+  border-left-color: #26313d;
+}
+
+.desktop-shell .feature-page.settings-page .theme-miniature.light {
+  background: #f6f8f8;
+  border-left-color: #dfe7e4;
+}
+
+.desktop-shell .feature-page.settings-page .theme-miniature.system {
+  background: #8d9696;
+  border-left-color: #dfe7e4;
+}
+
+.desktop-shell .feature-page.settings-page .theme-miniature i {
+  background: #526170;
+}
+
+.desktop-shell .feature-page.settings-page .theme-miniature.light i {
+  background: #aebbb7;
+}
+
+.desktop-shell .feature-page.settings-page .theme-miniature.system i {
+  background: #e9f1ef;
+}
+
+.desktop-shell .feature-page.settings-page .size-control {
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.desktop-shell .feature-page.settings-page .size-control input {
+  width: 148px;
+  accent-color: var(--accent);
+}
+
+.desktop-shell .feature-page.settings-page .size-control > span {
+  width: 42px;
+  color: var(--subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.desktop-shell .feature-page.settings-page .accent-choices {
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.desktop-shell .feature-page.settings-page .accent-choices > button {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--surface);
+  outline: 1px solid transparent;
+  box-shadow: none;
+}
+
+.desktop-shell .feature-page.settings-page .accent-choices > button:has(svg) {
+  outline-color: var(--text);
+}
+
+.desktop-shell .feature-page.settings-page .accent-choices > input {
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+  border: 1px solid var(--strong-line);
+  border-radius: 7px;
+  background: transparent;
+}
+
+.desktop-shell .feature-page.settings-page .personal-instructions {
+  min-height: 300px;
+  margin: 0 0 15px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+  resize: vertical;
+  box-shadow: none;
+}
+
+.desktop-shell .feature-page.settings-page .personal-instructions::placeholder,
+.desktop-shell .feature-page.settings-page input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.desktop-shell .feature-page.settings-page .settings-main kbd {
+  min-width: 78px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-bottom-color: var(--strong-line);
+  border-radius: 6px;
+  background: var(--control);
+  color: var(--subtle);
+  font: 600 11px/1.35 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  text-align: center;
+}
+
+.desktop-shell .feature-page.settings-page .settings-field {
+  margin: 24px 0 12px;
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 570;
+}
+
+.desktop-shell .feature-page.settings-page .settings-field > div {
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.desktop-shell .feature-page.settings-page .settings-field input {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: 12px/1.4 var(--code-font, "Cascadia Code", monospace);
+  box-shadow: none;
+}
+
+.desktop-shell .feature-page.settings-page .settings-field button,
+.desktop-shell .feature-page.settings-page .settings-button-row > button:not(.solid-button) {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--settings-control);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 540;
+  box-shadow: none;
+}
+
+.desktop-shell .feature-page.settings-page .settings-field button:hover:not(:disabled),
+.desktop-shell .feature-page.settings-page .settings-button-row > button:not(.solid-button):hover:not(:disabled) {
+  border-color: var(--strong-line);
+  background: var(--hover);
+}
+
+.desktop-shell .feature-page.settings-page .settings-button-row {
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.desktop-shell .feature-page.settings-page .settings-notice,
+.desktop-shell .feature-page.settings-page .windows-settings-inline-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  margin: 0 0 16px;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--settings-positive) 42%, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--settings-positive) 11%, var(--surface));
+  color: color-mix(in srgb, var(--settings-positive) 80%, var(--text));
+  font-size: 12px;
+}
+
+.desktop-shell .feature-page.settings-page .feature-error,
+.desktop-shell .feature-page.settings-page .panel-error {
+  margin: 0 0 16px;
+  padding: 11px 13px;
+  border: 1px solid color-mix(in srgb, #df6b64 42%, var(--line));
+  border-radius: 8px;
+  background: color-mix(in srgb, #df6b64 9%, var(--surface));
+  color: color-mix(in srgb, #df6b64 78%, var(--text));
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Connected identities and account rotation */
+.account-alternatives { margin: 8px 0 20px; }
+.account-alternatives summary { color: var(--subtle); font-size: 13px; cursor: pointer; width: fit-content; }
+.account-alternatives summary:hover { color: var(--text); }
+.account-alternatives .account-connect-actions > strong { grid-column: 1/-1; font-size: 13px; padding: 6px; }
+
+.desktop-shell .feature-page.settings-page .account-page-title {
+  align-items: center;
+}
+
+.desktop-shell .feature-page.settings-page .account-page-title .solid-button {
+  flex: 0 0 auto;
+}
+
+.desktop-shell .feature-page.settings-page .account-connect-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  margin: 0 0 22px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--settings-soft);
+}
+
+.desktop-shell .feature-page.settings-page .account-connect-actions > button,
+.desktop-shell .feature-page.settings-page .account-connect-actions > input {
+  width: 100%;
+  min-width: 0;
+}
+
+.desktop-shell .feature-page.settings-page .account-connect-actions > input {
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--control);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.desktop-shell .feature-page.settings-page .account-connect-actions > .account-cockpit-connect {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  background: var(--settings-tint);
+  color: var(--text);
+}
+
+.desktop-shell .feature-page.settings-page .account-connect-actions > .account-cockpit-connect:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}
+
+.desktop-shell .feature-page.settings-page .cockpit-sync-info {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.desktop-shell .feature-page.settings-page .cockpit-sync-info[role="status"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.desktop-shell .feature-page.settings-page .cockpit-prefer {
+  flex: none;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 8px;
+  background: var(--settings-tint);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.desktop-shell .feature-page.settings-page .cockpit-prefer:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.desktop-shell .feature-page.settings-page .studio-account-selection,
+.desktop-shell .feature-page.settings-page .studio-sync-card,
+.desktop-shell .feature-page.settings-page .studio-import-card {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.desktop-shell .feature-page.settings-page :is(.studio-account-selection, .studio-sync-card, .studio-import-card) :is(h2, h3, strong) {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 630;
+}
+
+.desktop-shell .feature-page.settings-page :is(.studio-account-selection, .studio-sync-card, .studio-import-card) > p {
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.62;
+}
+
+.desktop-shell .feature-page.settings-page .account-settings-list {
+  gap: 12px;
+}
+
+.desktop-shell .feature-page.settings-page .studio-account-card {
+  position: relative;
+  margin: 0;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.desktop-shell .feature-page.settings-page .studio-account-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent);
+  opacity: 0.72;
+}
+
+.desktop-shell .feature-page.settings-page .account-setting-heading {
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.desktop-shell .feature-page.settings-page .account-monogram {
+  width: 39px;
+  height: 39px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  border-radius: 10px;
+  background: var(--settings-tint);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 680;
+}
+
+.desktop-shell .feature-page.settings-page .account-setting-heading h3 {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.desktop-shell .feature-page.settings-page .account-setting-heading p {
+  overflow: hidden;
+  color: var(--subtle);
+  font-size: 11px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-shell .feature-page.settings-page .account-runtime-badge,
+.desktop-shell .feature-page.settings-page .account-state {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--control);
+  color: var(--subtle);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.desktop-shell .feature-page.settings-page .account-runtime-badge {
+  display: inline-flex;
+  margin: 4px 0 0;
+  padding: 2px 7px;
+}
+
+.desktop-shell .feature-page.settings-page .account-state {
+  padding: 4px 8px;
+}
+
+.desktop-shell .feature-page.settings-page .account-state.ready,
+.desktop-shell .feature-page.settings-page .account-runtime-badge[data-current="true"] {
+  border-color: color-mix(in srgb, var(--settings-positive) 35%, var(--line));
+  background: color-mix(in srgb, var(--settings-positive) 10%, var(--surface));
+  color: var(--settings-positive);
+}
+
+.desktop-shell .feature-page.settings-page .account-quota {
+  margin: 15px 0;
+  padding: 0;
+}
+
+.desktop-shell .feature-page.settings-page .account-quota > div:first-child {
+  margin-bottom: 7px;
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+.desktop-shell .feature-page.settings-page .account-quota strong {
+  color: var(--text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.desktop-shell .feature-page.settings-page .account-quota-track {
+  height: 5px;
+  background: var(--control);
+}
+
+.desktop-shell .feature-page.settings-page .account-quota-track i {
+  background: var(--accent);
+}
+
+.desktop-shell .feature-page.settings-page .account-quota-track[data-low="true"] i {
+  background: #d89058;
+}
+
+.desktop-shell .feature-page.settings-page .account-quota small,
+.desktop-shell .feature-page.settings-page .studio-account-value small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.desktop-shell .feature-page.settings-page .studio-account-value {
+  margin-top: 12px;
+  padding: 12px 0;
+  border-color: var(--line);
+}
+
+.desktop-shell .feature-page.settings-page .account-setting-actions {
+  min-height: 38px;
+  margin-top: 12px;
+  padding-top: 12px;
+  gap: 7px;
+  border-color: var(--line);
+}
+
+.desktop-shell .feature-page.settings-page .account-setting-actions label {
+  color: var(--subtle);
+  font-size: 11px;
+  font-weight: 520;
+}
+
+.desktop-shell .feature-page.settings-page .account-setting-actions > button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--control);
+  color: var(--subtle);
+}
+
+.desktop-shell .feature-page.settings-page .account-setting-actions > button:hover:not(:disabled) {
+  border-color: var(--strong-line);
+  background: var(--hover);
+  color: var(--text);
+}
+
+.desktop-shell .feature-page.settings-page input.studio-switch-input {
+  border-color: var(--strong-line);
+  background: var(--control);
+}
+
+.desktop-shell .feature-page.settings-page input.studio-switch-input:checked {
+  border-color: var(--settings-action);
+  background: var(--settings-action);
+}
+
+.desktop-shell .feature-page.settings-page .gemini-model-access {
+  margin: 15px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--settings-soft);
+}
+
+.desktop-shell .feature-page.settings-page .gemini-model-access > strong {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.desktop-shell .feature-page.settings-page .login-banner {
+  margin: 0 0 16px;
+  padding: 15px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 10px;
+  background: var(--settings-tint);
+}
+
+.desktop-shell .feature-page.settings-page .login-banner > strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 630;
+}
+
+.desktop-shell .feature-page.settings-page .login-banner > code {
+  padding: 8px 0;
+  color: var(--accent);
+  font-size: 19px;
+  font-weight: 660;
+}
+
+.desktop-shell .feature-page.settings-page .login-banner > div {
+  gap: 8px;
+}
+
+.desktop-shell .feature-page.settings-page .login-banner button {
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.desktop-shell .feature-page.settings-page .feature-empty {
+  margin-top: 20px;
+  padding: 52px 24px;
+  border: 1px dashed var(--strong-line);
+  border-radius: 12px;
+  background: var(--settings-soft);
+  color: var(--subtle);
+}
+
+.desktop-shell .feature-page.settings-page .feature-empty h3 {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 630;
+}
+
+.desktop-shell .feature-page.settings-page .feature-empty p {
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+.desktop-shell .feature-page.settings-page .feature-detail {
+  width: min(520px, calc(100vw - 36px));
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-modal);
+}
+
+.desktop-shell .feature-page.settings-page .feature-detail h2 {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 660;
+}
+
+.desktop-shell .feature-page.settings-page .feature-detail p {
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.62;
+}
+
+.desktop-shell .feature-page.settings-page .account-import-preview label {
+  color: var(--subtle);
+  border-color: var(--line);
+}
+
+.desktop-shell .feature-page.settings-page .account-import-preview strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.desktop-shell .feature-page.settings-page .account-import-preview small {
+  color: var(--subtle);
+}
+
+.desktop-shell .feature-page.settings-page .detail-close {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--subtle);
+}
+
+.desktop-shell .feature-page.settings-page .detail-close:hover {
+  color: var(--text);
+}
+
+@media (max-width: 1120px) {
+  .desktop-shell .feature-page.settings-page .account-connect-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .desktop-shell .feature-page.settings-page .feature-layout {
+    grid-template-columns: 196px minmax(0, 1fr);
+  }
+
+  .desktop-shell .feature-page.settings-page .feature-main.settings-main {
+    padding-inline: 32px;
+  }
+
+  .desktop-shell .feature-page.settings-page .account-connect-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .desktop-shell .feature-page.settings-page .feature-header {
+    min-height: 48px;
+    height: 48px;
+    padding-inline: 14px;
+  }
+
+  .desktop-shell .feature-page.settings-page .feature-layout {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .desktop-shell .feature-page.settings-page .settings-nav {
+    width: 100%;
+    min-height: 55px;
+    padding: 8px 10px;
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .desktop-shell .feature-page.settings-page .settings-nav > button {
+    width: auto;
+    min-width: max-content;
+    min-height: 34px;
+    padding: 7px 9px;
+    white-space: nowrap;
+  }
+
+  .desktop-shell .feature-page.settings-page .settings-nav > button.selected::before {
+    top: auto;
+    bottom: -9px;
+    left: 50%;
+    width: 18px;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 3px 3px 0 0;
+  }
+
+  .desktop-shell .feature-page.settings-page .settings-nav .settings-nav-spacer {
+    display: none;
+  }
+
+  .desktop-shell .feature-page.settings-page .feature-main.settings-main {
+    width: 100%;
+    padding: 26px 18px 42px;
+  }
+
+  .desktop-shell .feature-page.settings-page .settings-main > h1,
+  .desktop-shell .feature-page.settings-page .feature-title h1 {
+    font-size: 26px;
+  }
+
+  .desktop-shell .feature-page.settings-page .studio-setting-row,
+  .desktop-shell .feature-page.settings-page .settings-group .studio-setting-row {
+    min-height: 0;
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .desktop-shell .feature-page.settings-page .setting-row {
+    align-items: flex-start;
+  }
+
+  .desktop-shell .feature-page.settings-page .setting-row > div:last-child {
+    min-width: auto;
+  }
+
+  .desktop-shell .feature-page.settings-page .size-control input {
+    width: 100px;
+  }
+
+  .desktop-shell .feature-page.settings-page .theme-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 470px) {
+  .desktop-shell .feature-page.settings-page .feature-title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .desktop-shell .feature-page.settings-page .feature-title .solid-button {
+    width: 100%;
+  }
+
+  .desktop-shell .feature-page.settings-page .theme-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .desktop-shell .feature-page.settings-page .theme-miniature {
+    height: 46px;
+  }
+
+  .desktop-shell .feature-page.settings-page .setting-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .desktop-shell .feature-page.settings-page .setting-row > div:last-child {
+    text-align: left;
+  }
+
+  .desktop-shell .feature-page.settings-page .setting-row :is(select, input:not([type="range"]):not([type="color"])) {
+    width: 100%;
+    max-width: none;
+  }
+
+  .desktop-shell .feature-page.settings-page .size-control,
+  .desktop-shell .feature-page.settings-page .accent-choices {
+    justify-content: flex-start;
+  }
+
+  .desktop-shell .feature-page.settings-page .size-control input {
+    flex: 1;
+    width: auto;
+  }
+
+  .desktop-shell .feature-page.settings-page .account-setting-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .desktop-shell .feature-page.settings-page .account-setting-heading:has(.cockpit-prefer) > div {
+    flex-basis: calc(100% - 51px);
+  }
+
+  .desktop-shell .feature-page.settings-page .account-setting-heading:has(.cockpit-prefer) .account-state {
+    margin-left: 0;
+  }
+
+  .desktop-shell .feature-page.settings-page .cockpit-prefer,
+  .desktop-shell .feature-page.settings-page .account-state {
+    margin-left: 51px;
+  }
+
+  .desktop-shell .feature-page.settings-page .account-setting-actions {
+    flex-wrap: wrap;
+  }
+}

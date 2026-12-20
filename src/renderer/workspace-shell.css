@@ -1,0 +1,166 @@
+.desktop-shell.workspace-focus .agent-body > .motion-region,
+.desktop-shell.workspace-focus .agent-main > .motion-region {
+  display: none;
+}
+
+/* Raycast-style command palette */
+.workspace-command-palette {
+  width: min(640px, 84vw);
+}
+
+.workspace-command-palette header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-right: 32px;
+}
+
+.workspace-command-palette header kbd {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--control);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.workspace-command-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--control);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.workspace-command-input:focus-within {
+  border-color: var(--workspace-border);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.workspace-command-input svg {
+  color: var(--subtle);
+}
+
+.workspace-command-input input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 0;
+  font-size: 14px;
+  outline: none;
+}
+
+.workspace-command-results {
+  max-height: min(48vh, 420px);
+  overflow-y: auto;
+  margin-top: 12px;
+  display: grid;
+  gap: 3px;
+}
+
+.workspace-command-results button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  border-radius: 10px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.workspace-command-results button:hover {
+  background: var(--hover);
+}
+
+.workspace-command-results button[aria-selected="true"] {
+  background: var(--workspace-tint);
+  border-color: var(--workspace-border);
+}
+
+.workspace-command-results button > span {
+  min-width: 0;
+  flex: 1;
+}
+
+.workspace-command-results strong,
+.workspace-command-results small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-command-results strong {
+  font-weight: 560;
+  font-size: 13px;
+}
+
+.workspace-command-results small {
+  color: var(--subtle);
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.workspace-command-palette footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-home *,
+  .workspace-command-palette * {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+.desktop-shell.reduce-motion .workspace-home *,
+.desktop-shell.reduce-motion .workspace-command-palette * {
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Size the surface, then let its content shrink inside the viewport/zoom limit. */
+.desktop-shell .modal:has(> .attention-inbox),
+.desktop-shell .modal:has(> .template-workspace) {
+  width: 844px;
+}
+
+.desktop-shell .modal:has(> .draft-history) {
+  width: 914px;
+}
+
+.desktop-shell .modal:has(> .chat-search-workspace) {
+  width: 1024px;
+}
+
+.desktop-shell .modal:has(> .workspace-command-palette) {
+  width: 684px;
+}
+
+.desktop-shell .modal > :is(
+    .attention-inbox,
+    .draft-history,
+    .template-workspace,
+    .chat-search-workspace,
+    .workspace-command-palette
+  ) {
+  width: 100%;
+  min-width: 0;
+}

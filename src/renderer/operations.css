@@ -1,0 +1,413 @@
+.operations-center,
+.desktop-shell .operations-center {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1380px;
+  min-height: 0;
+  flex: 1;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  color: var(--text);
+}
+
+.operations-center .ops-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.operations-center .ops-eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.operations-center .ops-header h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.operations-center .ops-header h1 svg {
+  color: var(--accent);
+}
+
+.operations-center .ops-header > div > p:last-child,
+.operations-center .ops-caption {
+  margin: 4px 0 0;
+  color: var(--subtle);
+  font-size: 12.5px;
+}
+
+.operations-center .ops-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.operations-center button,
+.desktop-shell .operations-center button,
+.operations-center select,
+.operations-center input:not([type="checkbox"]) {
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12.5px;
+  transition: border-color 130ms ease, background-color 130ms ease;
+}
+
+.operations-center button,
+.desktop-shell .operations-center button {
+  height: 33px;
+  padding: 0 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.operations-center button:hover:not(:disabled) {
+  border-color: var(--strong-line, var(--line));
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, var(--surface)));
+}
+
+.operations-center .ops-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #e15c5c 42%, var(--line));
+  background: color-mix(in srgb, #e15c5c 10%, var(--surface));
+  color: color-mix(in srgb, #e15c5c 85%, var(--text));
+  font-size: 12.5px;
+}
+
+.operations-center .ops-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.operations-center .ops-metrics button,
+.desktop-shell .operations-center .ops-metrics button {
+  height: auto;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.operations-center .ops-metrics button[aria-pressed="true"],
+.desktop-shell .operations-center .ops-metrics button[aria-pressed="true"] {
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 34%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+}
+
+.operations-center .ops-metrics button strong {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.operations-center .ops-metrics button span {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.operations-center .ops-layout,
+.desktop-shell .operations-center .ops-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .operations-center .ops-layout,
+  .desktop-shell .operations-center .ops-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .operations-center .ops-back-to-queue {
+    display: inline-flex !important;
+  }
+}
+
+.operations-center .ops-back-to-queue {
+  display: none;
+}
+
+.operations-center .ops-queue,
+.operations-center .ops-detail {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 64%, var(--bg));
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.operations-center .ops-queue-heading,
+.operations-center .ops-section-heading,
+.operations-center .ops-detail > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.operations-center .ops-queue-heading h2,
+.operations-center .ops-detail > header h2,
+.operations-center h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.operations-center .ops-detail > header p {
+  margin: 3px 0 0;
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+.operations-center .ops-queue > input {
+  height: 35px;
+  padding: 0 11px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.operations-center .ops-archive-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.operations-center .ops-task,
+.desktop-shell .operations-center .ops-task {
+  width: 100%;
+  height: auto;
+  padding: 11px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  justify-items: stretch;
+  gap: 4px;
+  text-align: left;
+}
+
+.operations-center .ops-task[aria-pressed="true"],
+.desktop-shell .operations-center .ops-task[aria-pressed="true"] {
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 34%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+}
+
+.operations-center .ops-task-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.operations-center .ops-task-title b {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #d89624 18%, transparent);
+  color: color-mix(in srgb, #d89624 85%, var(--text));
+  font-size: 11px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.operations-center .ops-task small,
+.operations-center .ops-task > span:nth-of-type(2) {
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.operations-center .ops-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.operations-center .ops-status-strip,
+.operations-center .ops-requests,
+.operations-center .ops-gates,
+.operations-center .ops-evidence,
+.operations-center .ops-history {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 13px;
+  display: grid;
+  gap: 9px;
+}
+
+.operations-center .ops-requests > div,
+.operations-center .ops-gates > article,
+.operations-center .ops-saved-reference,
+.operations-center .ops-receipt {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 65%, var(--surface));
+  padding: 10px 11px;
+  display: grid;
+  gap: 6px;
+}
+
+.operations-center .ops-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.operations-center .ops-related button {
+  height: 27px;
+  padding: 0 9px;
+  font-size: 11.5px;
+}
+
+.operations-center .ops-recording {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+  width: fit-content;
+  font-size: 12px;
+}
+
+.operations-center .ops-recording[data-phase="recording"] {
+  border-color: color-mix(in srgb, #2da66b 34%, var(--line));
+  background: color-mix(in srgb, #2da66b 11%, var(--surface));
+}
+
+.operations-center .ops-recording[data-phase="failed"] {
+  border-color: color-mix(in srgb, #e15c5c 36%, var(--line));
+  background: color-mix(in srgb, #e15c5c 11%, var(--surface));
+}
+
+/* Timeline Rail */
+.operations-center .ops-timeline {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding-left: 16px;
+}
+
+.operations-center .ops-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.operations-center .ops-timeline .ops-event {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--bg) 65%, var(--surface));
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.operations-center .ops-event-dot {
+  position: absolute;
+  left: -15px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+
+.operations-center .ops-event header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.operations-center .ops-event header time,
+.operations-center .ops-event small,
+.operations-center .ops-empty {
+  color: var(--subtle);
+  font-size: 11.5px;
+  margin: 0;
+}
+
+.operations-center .ops-event-task {
+  width: fit-content;
+  height: auto;
+  padding: 2px 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.operations-center .ops-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.operations-center .ops-tags span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--subtle);
+  font-size: 11px;
+}
+
+.operations-center code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  width: fit-content;
+  max-width: 100%;
+}

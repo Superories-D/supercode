@@ -1,0 +1,56 @@
+.file-browser { display:flex; flex-direction:column; min-height:0; }
+.file-browser-tools { display:flex;gap:5px;padding:10px 8px;align-items:center; }
+.file-browser-tools label { display:flex;align-items:center;gap:6px;flex:1;min-width:0;padding:7px;border:1px solid var(--line);border-radius:7px; }
+.desktop-shell .file-browser-tools input { padding:0;border:0;background:transparent;min-width:0;width:100%;font-size:11px; }
+.desktop-shell .file-browser-tools button { padding:5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0; }
+.file-browser-crumbs { display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:0 10px 8px;border-bottom:1px solid var(--line); }
+.desktop-shell .file-browser-crumbs button { max-width:180px;overflow:hidden;text-overflow:ellipsis;padding:3px 5px;font-size:11px;color:var(--subtle); }
+.desktop-shell .file-browser-crumbs button[aria-current] { color:var(--text); }
+.file-browser-scope { display:flex;align-items:center;justify-content:space-between;padding:8px 12px;color:var(--subtle);font-size:10px; }
+.file-browser-notice { margin:4px 10px;padding:8px;border:1px solid var(--line);border-radius:6px;color:var(--subtle);font-size:11px;line-height:1.6; }
+.file-browser-list { display:flex;flex-direction:column;min-height:0; }
+.desktop-shell .file-browser-list button { width:100%;display:flex;align-items:center;gap:8px;padding:8px 12px;text-align:left;border-radius:0;min-width:0; }
+.file-browser-list button > span { min-width:0;flex:1; }
+.file-browser-list strong,.file-browser-list small { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:400; }
+.file-browser-list small { color:var(--subtle);font-size:10px;margin-top:3px; }
+.file-browser-list svg { color:var(--subtle); }
+.file-browser footer { color:var(--subtle);font-size:10px;padding:10px 12px;border-top:1px solid var(--line);margin-top:8px;overflow-wrap:anywhere; }
+.desktop-shell .file-browser-more { font-size:11px;padding:8px;margin:8px;border:1px solid var(--line); }
+.editor-draft-banner { margin:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:11px;line-height:1.6; }
+.editor-draft-banner strong,.editor-draft-banner small { display:block; }
+.editor-draft-banner small { color:var(--subtle); }
+.editor-draft-banner p { margin:5px 0;overflow-wrap:anywhere; }
+.desktop-shell .editor-draft-banner button { display:inline-flex;align-items:center;gap:5px;padding:5px 7px;margin:4px 4px 0 0;border:1px solid var(--line);border-radius:5px;font-size:11px; }
+.editor-warning { border-color:color-mix(in srgb, #b99155 55%,var(--line)); }
+.editor-disk-comparison { margin:8px;font-size:11px; }
+.editor-disk-comparison pre { max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px;border:1px solid var(--line);background:var(--surface); }
+.editor-dirty-status { display:block;color:var(--accent);font-size:10px;margin-top:3px; }
+.editable-file-preview .file-editor { min-height:180px; }
+
+/* Studio file browser and editor */
+.file-browser { min-width:0; max-width:100%; }
+.file-browser-tools { padding:10px; }
+.file-browser-tools label { border-radius:10px; background:var(--control); color:var(--subtle); }
+.file-browser-tools label:focus-within { border-color:var(--accent); }
+.desktop-shell .file-browser-tools button { border-radius:8px; color:var(--subtle); }
+.file-browser-crumbs { min-width:0; border:0; }
+.desktop-shell .file-browser-crumbs button { max-width:min(180px,100%); border-radius:7px; }
+.file-browser-scope { gap:8px; min-width:0; overflow-wrap:anywhere; }
+.file-browser-list { gap:2px; padding:0 7px; }
+.desktop-shell .file-browser-list button { padding:9px 10px; border-radius:9px; color:var(--text); }
+.desktop-shell .file-browser-list button:hover { background:var(--hover); }
+.file-browser-list svg { flex:none; color:var(--subtle); }
+.file-browser-notice,.editor-draft-banner { border-radius:11px; background:var(--control); overflow-wrap:anywhere; }
+.desktop-shell .file-browser-more,.desktop-shell .editor-draft-banner button { border-radius:8px; }
+.editable-file-preview { min-width:0; max-width:100%; background:var(--surface); }
+.editable-file-preview > header { min-width:0; gap:5px; padding:9px; border-color:var(--line); background:var(--surface); }
+.editable-file-preview > header > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.desktop-shell .editable-file-preview > header button { flex:none; border-radius:8px; color:var(--subtle); }
+.desktop-shell .editable-file-preview > header button:hover { background:var(--hover); color:var(--text); }
+.editable-file-preview :is(.source-preview,.file-markdown,.file-editor,.image-preview) { min-width:0; max-width:100%; box-sizing:border-box; }
+.editable-file-preview .source-preview { overflow:auto; background:var(--bg); }
+.editable-file-preview .source-preview pre { min-width:0; margin:0; }
+.editable-file-preview .file-editor { background:var(--bg); color:var(--text); }
+.editable-file-preview footer { overflow-wrap:anywhere; border-color:var(--line); }
+.editor-disk-comparison { min-width:0; }
+.editor-disk-comparison pre { border-radius:9px; }

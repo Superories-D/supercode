@@ -1,0 +1,291 @@
+.workspace-checkpoints,
+.desktop-shell .modal .workspace-checkpoints {
+  display: grid;
+  gap: 14px;
+  color: var(--text);
+}
+
+.workspace-checkpoints > header,
+.desktop-shell .modal .workspace-checkpoints > header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 2px 40px 2px 0;
+}
+
+.workspace-checkpoints .checkpoint-symbol {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--workspace-border, color-mix(in srgb, var(--accent) 30%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 13%, var(--surface)));
+  color: var(--accent);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.workspace-checkpoints > header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.workspace-checkpoints > header p {
+  margin: 3px 0 0;
+  color: var(--subtle);
+  font-size: 12.5px;
+}
+
+.workspace-checkpoints .checkpoint-error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #e15c5c 42%, var(--line));
+  background: color-mix(in srgb, #e15c5c 10%, var(--surface));
+  color: color-mix(in srgb, #e15c5c 85%, var(--text));
+  font-size: 12.5px;
+}
+
+.workspace-checkpoints .checkpoint-storage,
+.workspace-checkpoints .checkpoint-composer,
+.workspace-checkpoints .checkpoint-progress,
+.workspace-checkpoints .checkpoint-restore-form,
+.workspace-checkpoints .checkpoint-linked-review {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  padding: 13px 14px;
+  display: grid;
+  gap: 9px;
+}
+
+.workspace-checkpoints .checkpoint-storage {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+}
+
+@media (max-width: 600px) {
+  .workspace-checkpoints .checkpoint-storage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.workspace-checkpoints .checkpoint-storage > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.workspace-checkpoints h3,
+.workspace-checkpoints h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.workspace-checkpoints label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.workspace-checkpoints input,
+.workspace-checkpoints select,
+.workspace-checkpoints textarea,
+.desktop-shell .modal .workspace-checkpoints input,
+.desktop-shell .modal .workspace-checkpoints select,
+.desktop-shell .modal .workspace-checkpoints textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--bg));
+  color: var(--text);
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+.workspace-checkpoints input,
+.workspace-checkpoints select {
+  height: 34px;
+}
+
+.workspace-checkpoints textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.workspace-checkpoints .checkpoint-caption {
+  margin: 0;
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+.workspace-checkpoints button,
+.desktop-shell .modal .workspace-checkpoints button {
+  height: 33px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.workspace-checkpoints button:hover:not(:disabled) {
+  border-color: var(--strong-line, var(--line));
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, var(--surface)));
+}
+
+.workspace-checkpoints button.checkpoint-primary,
+.desktop-shell .modal .workspace-checkpoints button.checkpoint-primary {
+  width: fit-content;
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.desktop-shell .modal .workspace-checkpoints button.checkpoint-primary {
+  color: #fff;
+}
+
+.workspace-checkpoints .checkpoint-columns,
+.desktop-shell .modal .workspace-checkpoints .checkpoint-columns {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.85fr) minmax(0, 1.35fr);
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .workspace-checkpoints .checkpoint-columns,
+  .desktop-shell .modal .workspace-checkpoints .checkpoint-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.workspace-checkpoints .checkpoint-list,
+.workspace-checkpoints .checkpoint-inspector {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 60%, var(--bg));
+  padding: 12px;
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.workspace-checkpoints .checkpoint-list {
+  max-height: 460px;
+  overflow-y: auto;
+  align-content: start;
+}
+
+.workspace-checkpoints .checkpoint-version,
+.desktop-shell .modal .workspace-checkpoints .checkpoint-version {
+  height: auto;
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  text-align: left;
+}
+
+.workspace-checkpoints .checkpoint-version[aria-pressed="true"],
+.desktop-shell .modal .workspace-checkpoints .checkpoint-version[aria-pressed="true"] {
+  border-color: var(--workspace-border, color-mix(in srgb, var(--accent) 34%, var(--line)));
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+}
+
+.workspace-checkpoints .checkpoint-version span {
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.workspace-checkpoints .checkpoint-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.workspace-checkpoints .checkpoint-heading span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--subtle);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.workspace-checkpoints .checkpoint-actions,
+.workspace-checkpoints .checkpoint-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.workspace-checkpoints .checkpoint-provenance,
+.workspace-checkpoints .checkpoint-restores > article,
+.workspace-checkpoints details {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.workspace-checkpoints .checkpoint-files {
+  display: grid;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.workspace-checkpoints .checkpoint-files > div {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  padding: 8px 10px;
+  display: grid;
+  gap: 3px;
+  font-size: 11.5px;
+}
+
+.workspace-checkpoints code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.workspace-checkpoints .checkpoint-empty {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 36px 16px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--subtle);
+}

@@ -1,0 +1,55 @@
+.work-progress {
+  margin: 0 2px 8px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 94%, var(--accent));
+  min-width: 0;
+  font-size: 13px;
+}
+.work-progress .work-progress-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  padding: 8px 12px;
+}
+.work-progress .work-progress-toggle:disabled { opacity: 1; cursor: default; }
+.work-progress .work-progress-toggle:not(:disabled):hover { background: color-mix(in srgb, currentColor 4%, transparent); }
+.work-progress svg, .work-progress-label, .work-progress-count { flex: none; }
+.work-progress .work-progress-toggle > svg:first-child, .work-progress [data-step="active"] { color: var(--accent); }
+.work-progress-label { font-size: 12px; font-weight: 600; }
+.work-progress-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.work-progress-count { font-variant-numeric: tabular-nums; font-size: 12px; }
+.work-progress-toggle[aria-expanded="true"] .work-progress-arrow { transform: rotate(180deg); }
+.work-progress-summary { padding: 0 12px 9px 37px; font-size: 12px; line-height: 1.5; }
+.work-progress-detail {
+  border-top: 1px solid var(--line);
+  padding: 4px 12px 8px;
+  max-height: min(24vh, 220px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.work-progress-detail p { margin: 6px 0; line-height: 1.55; }
+.work-progress-detail ol, .work-progress-detail ul { list-style: none; margin: 0; padding: 3px 0; }
+.work-progress-detail ul { font-size: 12px; }
+.work-progress-detail ol + ul { border-top: 1px solid var(--line); margin-top: 4px; }
+.work-progress-detail li { display: flex; gap: 8px; align-items: center; padding: 3px 0; }
+.work-progress-summary, .work-progress-count, .work-progress-detail li:not([data-step="active"]) { color: var(--subtle); }
+.work-progress-detail li small { margin-left: auto; font-size: inherit; }
+.work-progress-detail [data-step="failed"] small { color: var(--danger, #c76143); }
+@media (max-width: 620px), (max-height: 560px) {
+  .work-progress { margin-bottom: 5px; }
+  .work-progress .work-progress-toggle { padding: 6px 9px; gap: 6px; }
+  .work-progress-summary { padding: 0 9px 6px; }
+  .work-progress-detail { max-height: 18vh; }
+}

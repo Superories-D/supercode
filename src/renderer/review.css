@@ -1,0 +1,293 @@
+.review-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.review-stats {
+  display: flex;
+  gap: 8px;
+  font:
+    600 11px/1.5 Consolas,
+    monospace;
+  margin-right: auto;
+}
+.review-added {
+  color: #91c9a0;
+}
+.review-removed {
+  color: #e1a19b;
+}
+.review-position {
+  color: var(--subtle);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 3px;
+}
+.desktop-shell .review-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  color: var(--subtle);
+  border-radius: 5px;
+}
+.desktop-shell .review-controls button[aria-pressed="true"] {
+  background: #7ba9dc22;
+  color: var(--text);
+}
+.diff-lines.review-lines {
+  font-size: 11px;
+  line-height: 1.8;
+  overflow: auto;
+}
+.review-metadata {
+  padding: 6px 10px;
+  color: var(--subtle);
+  font-size: 10px;
+}
+.review-metadata summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.review-metadata pre {
+  margin: 8px 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.review-hunk {
+  min-width: 0;
+  margin-bottom: 6px;
+}
+.review-hunk-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  background: #7ba9dc16;
+  border-block: 1px solid #7ba9dc20;
+}
+.desktop-shell .review-hunk-heading button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  min-width: 0;
+  color: var(--subtle);
+  border-radius: 4px;
+  font: inherit;
+}
+.desktop-shell .review-hunk-heading .review-disclosure {
+  flex: 1;
+  text-align: left;
+}
+.review-disclosure svg {
+  flex: none;
+}
+.review-disclosure code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #99bce2;
+}
+.desktop-shell .review-hunk-heading .hunk-control {
+  flex: none;
+  color: var(--text);
+  background: #7ba9dc18;
+  font-size: 10px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.review-line {
+  display: grid;
+  grid-template-columns: 4ch 4ch 20px minmax(0, 1fr);
+  align-items: start;
+  padding-right: 10px;
+}
+.review-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  color: var(--subtle);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font:
+    11px/1.5 system-ui,
+    sans-serif;
+}
+.review-pagination > span {
+  margin-right: auto;
+}
+.desktop-shell .review-pagination button,
+.desktop-shell .review-pagination select {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  min-width: 0;
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--control);
+  font: inherit;
+}
+.review-pagination small {
+  flex-basis: 100%;
+  font: inherit;
+  color: var(--muted);
+}
+.review-line.added {
+  background: #53854419;
+}
+.review-line.removed {
+  background: #9d42371f;
+}
+.review-line.added code {
+  color: #b2d7a6;
+}
+.review-line.removed code {
+  color: #e1aaa4;
+}
+.review-line.note {
+  color: var(--subtle);
+  font-style: italic;
+}
+.review-number {
+  color: var(--subtle);
+  font-size: 10px;
+  text-align: right;
+  padding-right: 5px;
+  user-select: none;
+  opacity: 0.85;
+}
+.desktop-shell .review-line .review-comment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  width: 20px;
+  min-height: 20px;
+  padding: 0;
+  color: var(--subtle);
+  border-radius: 3px;
+  opacity: 0;
+}
+.desktop-shell .review-line:hover .review-comment,
+.desktop-shell .review-comment:focus-visible {
+  opacity: 1;
+  color: var(--text);
+  background: #7ba9dc30;
+}
+.review-line code {
+  min-width: 0;
+  tab-size: 4;
+}
+.review-lines[data-wrap="true"] .review-line code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.review-lines[data-wrap="false"] .review-line {
+  min-width: max-content;
+  grid-template-columns: 4ch 4ch 20px max-content;
+}
+.desktop-shell .diff-review button:focus-visible {
+  outline: 2px solid #8cadd0;
+  outline-offset: -1px;
+}
+.desktop-shell[data-color-scheme="light"] .review-added,
+.desktop-shell[data-color-scheme="light"] .review-line.added code {
+  color: #276336;
+}
+.desktop-shell[data-color-scheme="light"] .review-removed,
+.desktop-shell[data-color-scheme="light"] .review-line.removed code {
+  color: #963c32;
+}
+.desktop-shell[data-color-scheme="light"] .review-disclosure code {
+  color: #345d8c;
+}
+@media (hover: none) {
+  .desktop-shell .review-line .review-comment {
+    opacity: 1;
+  }
+}
+.review-file-filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 8px 7px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--subtle);
+}
+.desktop-shell .review-file-filter input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--text);
+  font-size: 11px;
+  box-shadow: none;
+}
+.review-file-filter:focus-within {
+  outline: 1px solid #8cadd0;
+}
+.review-file-filter span {
+  white-space: nowrap;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.desktop-shell .motion-region.horizontal:has(.workbench[data-wide="true"]) {
+  --panel-width: min(65%, 960px, calc(100% - 380px));
+}
+.desktop-shell .review-line.context code {
+  color: var(--text);
+}
+.desktop-shell[data-color-scheme="light"] .changes-pane .changed-files button {
+  color: #555;
+}
+.desktop-shell[data-color-scheme="light"]
+  .changes-pane
+  .changed-files
+  button.selected {
+  background: var(--selection);
+  color: var(--text);
+}
+.desktop-shell[data-color-scheme="light"] .changes-pane .diff-toolbar,
+.desktop-shell[data-color-scheme="light"] .changes-pane .changes-heading {
+  border-color: var(--line);
+}
+.desktop-shell[data-color-scheme="light"] .changes-pane .diff-toolbar button,
+.desktop-shell[data-color-scheme="light"] .changes-pane .diff-toolbar label {
+  color: #555;
+}
+@media (max-width: 1150px) {
+  .desktop-shell .motion-region.horizontal:has(.workbench[data-wide="true"]) {
+    --panel-width: 100%;
+  }
+}
+
+/* Studio diff review */
+.diff-review,.review-lines { min-width:0; max-width:100%; }
+.review-controls { gap:5px; padding:9px; border-color:var(--line); }
+.desktop-shell .review-controls button { border-radius:8px; }
+.desktop-shell .review-controls button:hover { background:var(--hover); }
+.desktop-shell .review-controls button[aria-pressed=true] { background:var(--workspace-tint); color:var(--accent); }
+.review-hunk-heading { min-width:0; padding:7px 9px; border:0; background:var(--workspace-tint); }
+.review-disclosure code { min-width:0; white-space:nowrap; color:var(--accent); }
+.desktop-shell .review-hunk-heading .hunk-control { border-radius:7px; background:var(--surface); color:var(--text); }
+.review-line.added { background:color-mix(in srgb,#4caa73 13%,transparent); }
+.review-line.removed { background:color-mix(in srgb,#cf6962 13%,transparent); }
+.desktop-shell .review-line.added code,.desktop-shell .review-line.removed code { color:var(--text); }
+.desktop-shell .review-comment:focus-visible,.desktop-shell .review-line:hover .review-comment { background:var(--workspace-tint); }
+.desktop-shell .diff-review button:focus-visible { outline-color:var(--accent); }
+.review-file-filter { border-radius:9px; background:var(--control); }
+.review-file-filter:focus-within { outline-color:var(--accent); }
+.desktop-shell .changes-pane .changed-files button { min-width:0; border-radius:8px; color:var(--subtle); }
+.desktop-shell .changes-pane .changed-files button.selected { background:var(--workspace-tint); color:var(--text); }
+.desktop-shell .changes-pane :is(.diff-toolbar button,.diff-toolbar label) { color:var(--subtle); }
+.desktop-shell[data-color-scheme=light] .review-disclosure code { color:var(--accent); }

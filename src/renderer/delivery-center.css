@@ -1,0 +1,321 @@
+.delivery-center,
+.desktop-shell .delivery-center {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 0;
+  flex: 1;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  color: var(--text);
+}
+
+.delivery-center > header,
+.desktop-shell .delivery-center > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.delivery-center > header h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.delivery-center > header h1 svg {
+  color: var(--accent);
+}
+
+.delivery-center > header p {
+  margin: 4px 0 0;
+  color: var(--subtle);
+  font-size: 13px;
+}
+
+.delivery-center .dc-note {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 60%, var(--bg));
+  color: var(--subtle);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.delivery-center .dc-error,
+.desktop-shell .delivery-center .dc-error {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, #e15c5c 42%, var(--line));
+  background: color-mix(in srgb, #e15c5c 10%, var(--surface));
+  color: color-mix(in srgb, #e15c5c 85%, var(--text));
+  font-size: 12.5px;
+}
+
+.delivery-center .dc-filters,
+.desktop-shell .delivery-center .dc-filters,
+.delivery-center .dc-toolbar,
+.desktop-shell .delivery-center .dc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.delivery-center .dc-filters input,
+.desktop-shell .delivery-center .dc-filters input,
+.delivery-center .dc-filters select,
+.desktop-shell .delivery-center .dc-filters select,
+.delivery-center .dc-toolbar select,
+.desktop-shell .delivery-center .dc-toolbar select {
+  height: 35px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.delivery-center .dc-filters input {
+  flex: 1 1 240px;
+}
+
+.delivery-center button,
+.desktop-shell .delivery-center button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 130ms ease, background-color 130ms ease;
+}
+
+.delivery-center button:hover:not(:disabled) {
+  border-color: var(--strong-line, var(--line));
+  background: var(--hover, color-mix(in srgb, var(--text) 6%, var(--surface)));
+}
+
+.delivery-center .dc-toolbar > span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--workspace-tint, color-mix(in srgb, var(--accent) 12%, var(--surface)));
+  border: 1px solid var(--workspace-border, color-mix(in srgb, var(--accent) 28%, var(--line)));
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.delivery-center .dc-task-list,
+.desktop-shell .delivery-center .dc-task-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 11px;
+}
+
+.delivery-center .dc-task-list > article,
+.desktop-shell .delivery-center .dc-task-list > article {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  padding: 13px 14px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  box-shadow: 0 2px 8px color-mix(in srgb, #000 10%, transparent);
+}
+
+.delivery-center .dc-task-list > article:hover {
+  border-color: var(--strong-line, var(--line));
+}
+
+.delivery-center .dc-task-list > article label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.delivery-center .dc-task-list > article label button,
+.desktop-shell .delivery-center .dc-task-list > article label button {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.delivery-center .dc-task-list > article label button:hover {
+  color: var(--accent);
+}
+
+.delivery-center .dc-task-list > article > span {
+  display: inline-flex;
+  width: fit-content;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--subtle);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.delivery-center .dc-task-list > article > span.dc-stale {
+  background: color-mix(in srgb, #d89624 14%, transparent);
+  color: color-mix(in srgb, #d89624 85%, var(--text));
+  font-weight: 600;
+}
+
+.delivery-center .dc-task-list > article > small {
+  color: var(--subtle);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delivery-center .dc-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.delivery-center .dc-pages span {
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
+.delivery-center .dc-plans,
+.delivery-center .dc-history {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 64%, var(--bg));
+  padding: 15px;
+  display: grid;
+  gap: 11px;
+}
+
+.delivery-center .dc-plans h2,
+.delivery-center .dc-history h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.delivery-center .dc-result {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  padding: 10px 12px;
+  display: grid;
+  gap: 7px;
+}
+
+.delivery-center .dc-result summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.delivery-center .dc-result summary span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.delivery-center .dc-result summary span[data-status="passed"] {
+  background: color-mix(in srgb, #2da66b 14%, transparent);
+  color: color-mix(in srgb, #2da66b 85%, var(--text));
+}
+
+.delivery-center .dc-result summary span[data-status="failed"] {
+  background: color-mix(in srgb, #e15c5c 14%, transparent);
+  color: color-mix(in srgb, #e15c5c 85%, var(--text));
+}
+
+.delivery-center .dc-finding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 72%, var(--surface));
+  font-size: 12px;
+}
+
+.delivery-center .dc-finding code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.dc-confirm,
+.dc-plan-editor {
+  display: grid;
+  gap: 12px;
+  color: var(--text);
+}
+
+.dc-confirm h2,
+.dc-plan-editor h2 {
+  margin: 0;
+  padding-right: 40px;
+  font-size: 18px;
+}
+
+.dc-plan-editor label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.dc-plan-editor input,
+.dc-plan-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control, var(--surface));
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+
+.dc-plan-editor textarea {
+  min-height: 96px;
+}
