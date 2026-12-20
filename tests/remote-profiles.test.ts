@@ -10,7 +10,7 @@ import { once } from "node:events";
 import http from "node:http";
 import { ServerRuntime } from "../src/server/runtime";
 import { openHttp } from "../src/server/http";
-const { RemoteStore, endpoint } = createRequire(import.meta.url)(
+const { RemoteStore, endpoint, writeNewPrivateFile } = createRequire(import.meta.url)(
     "../scripts/remote-store.cjs",
   ),
   exec = promisify(execFile);
@@ -28,7 +28,7 @@ it.each(["task.control","task.queue","delivery.save","delivery.run","schedule.ab
     const store=new RemoteStore(path.join(root,"client"));
     const token=path.join(store.root,"credentials","token"),command=path.join(store.root,"credentials","command.json"),url=`http://127.0.0.1:${(server.address() as any).port}`,env={...process.env,RELAY_REMOTE_HOME:store.root};
     const payload={name,args:{requestId:id,id:randomUUID(),input:{text:"Original frozen input"}}};
-    await fs.writeFile(token,"a".repeat(64),{mode:0o600});await fs.writeFile(command,JSON.stringify(payload));
+    writeNewPrivateFile(token,"a".repeat(64));await fs.writeFile(command,JSON.stringify(payload));
     const run=(args:string[])=>exec(process.execPath,["scripts/remote.cjs",...args,"--url",url,"--token-file",token],{env});
     await expect(run(["command","--file",command])).rejects.toThrow("Acknowledgment lost");
     expect(store.read(id)).toMatchObject({state:"pending",serverId,name,args:payload.args});
@@ -40,7 +40,9 @@ it("stores private profiles and binds immutable requests to server identity", as
   try {
     const store = new RemoteStore(path.join(root, "client")),
       tokenFile = path.join(store.root, "credentials", "import-token");
-    await fs.writeFile(tokenFile, "a".repeat(64), { mode: 0o600 });
+    writeNewPrivateFile(tokenFile, "a".repeat(64));
+    expect(() => writeNewPrivateFile(tokenFile, "replaced")).toThrow();
+    expect(await fs.readFile(tokenFile, "utf8")).toBe("a".repeat(64));
     store.saveProfile("linux-server", {
       url: "http://127.0.0.1:7899",
       tokenFile,

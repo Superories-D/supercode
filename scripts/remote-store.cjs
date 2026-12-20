@@ -92,47 +92,58 @@ function privateRead(file, max = 16 * 1024 * 1024) {
     throw Error(
       "Client file must be private, regular and within the size limit",
     );
-  if (process.platform === "win32")
-    execFileSync(
-      path.join(
-        process.env.SystemRoot || "C:\\Windows",
-        "System32",
-        "WindowsPowerShell",
-        "v1.0",
-        "powershell.exe",
-      ),
-      [
-        "-NoProfile",
-        "-NonInteractive",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        path.join(__dirname, "windows", "verify-private-file.ps1"),
-        "-TargetFile",
-        file,
-      ],
-      {
-        windowsHide: true,
-        timeout: 15000,
-        env: Object.fromEntries(
-          Object.entries(process.env).filter(
-            ([k]) => k.toUpperCase() !== "PSMODULEPATH",
-          ),
-        ),
-        stdio: "pipe",
-      },
-    );
+  if (process.platform === "win32") windowsPrivateFile(file);
   return fs.readFileSync(file, "utf8");
 }
-function atomic(file, value, exclusive = false) {
-  const temp = file + "." + crypto.randomUUID() + ".tmp";
-  const fd = fs.openSync(temp, "wx", 0o600);
+function windowsPrivateFile(file, createNew = false) {
+  execFileSync(
+    path.join(
+      process.env.SystemRoot || "C:\\Windows",
+      "System32",
+      "WindowsPowerShell",
+      "v1.0",
+      "powershell.exe",
+    ),
+    [
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      path.join(__dirname, "windows", "verify-private-file.ps1"),
+      "-TargetFile",
+      file,
+      ...(createNew ? ["-CreateNew"] : []),
+    ],
+    {
+      windowsHide: true,
+      timeout: 15000,
+      env: Object.fromEntries(
+        Object.entries(process.env).filter(
+          ([k]) => k.toUpperCase() !== "PSMODULEPATH",
+        ),
+      ),
+      stdio: "pipe",
+    },
+  );
+}
+function writeNewPrivateFile(file, content) {
+  if (process.platform === "win32") windowsPrivateFile(file, true);
+  const fd = fs.openSync(file, process.platform === "win32" ? "r+" : "wx", 0o600);
   try {
-    fs.writeFileSync(fd, JSON.stringify(value));
+    const stat = fs.fstatSync(fd, { bigint: true });
+    const entry = fs.lstatSync(file, { bigint: true });
+    if (!entry.isFile() || stat.nlink !== 1n || stat.size !== 0n || stat.dev !== entry.dev || stat.ino !== entry.ino)
+      throw Error("New private file changed before writing");
+    fs.writeFileSync(fd, content);
     fs.fsyncSync(fd);
   } finally {
     fs.closeSync(fd);
   }
+}
+function atomic(file, value, exclusive = false) {
+  const temp = file + "." + crypto.randomUUID() + ".tmp";
+  writeNewPrivateFile(temp, JSON.stringify(value));
   try {
     if (exclusive) fs.linkSync(temp, file);
     else fs.renameSync(temp, file);
@@ -169,7 +180,7 @@ class RemoteStore {
       "credentials",
       name + "-" + crypto.randomUUID(),
     );
-    fs.writeFileSync(tokenFile, token, { flag: "wx", mode: 0o600 });
+    writeNewPrivateFile(tokenFile, token);
     const result = {
       version: 1,
       url,
@@ -299,4 +310,4 @@ class RemoteStore {
       }));
   }
 }
-module.exports = { RemoteStore, endpoint, privateRead, home };
+module.exports = { RemoteStore, endpoint, privateRead, writeNewPrivateFile, home };

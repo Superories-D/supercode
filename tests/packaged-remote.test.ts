@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { expect, it } from "vitest";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -26,7 +27,8 @@ it("runs remote help and a profile tunnel from only declared Windows resources",
     expect((await run("remote.cjs")).stdout).toContain("Supercode remote CLI");
     await run("remote.cjs", ["init"]);
     const token = path.join(client, "credentials", "synthetic-token");
-    await fs.writeFile(token, "a".repeat(64), { mode: 0o600 });
+    const {writeNewPrivateFile} = createRequire(import.meta.url)(path.join(resources, "remote-store.cjs"));
+    writeNewPrivateFile(token, "a".repeat(64));
     await run("remote.cjs", ["profile", "save", "test", "--url", "http://127.0.0.1:7899",
       "--token-file", token, "--host", "user@example.test"]);
     const check = JSON.parse((await run("remote-tunnel.cjs", ["--profile", "test", "--check"])).stdout);
