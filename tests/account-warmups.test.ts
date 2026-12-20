@@ -33,6 +33,8 @@ function quota(
 beforeEach(async () => {
   root = await fs.mkdtemp(path.join(os.tmpdir(), "relay-warmup-"));
   store = new Store(root);
+  // Warmups are opt-in in the public build. Exercise the enabled path explicitly.
+  store.data.settings.resetWarmupEnabled = true;
   account = {
     id: "test",
     identity: "test",
@@ -54,6 +56,9 @@ afterEach(async () => {
   expect(path.dirname(root)).toBe(path.resolve(os.tmpdir()));
   expect(path.basename(root).startsWith("relay-warmup-")).toBe(true);
   await fs.rm(root, { recursive: true, force: true });
+});
+it("keeps account warmups disabled on a fresh installation", () => {
+  expect(new Store(root).data.settings.resetWarmupEnabled).toBe(false);
 });
 it("recognizes a fresh server counter reset before the old scheduled deadline", async () => {
   const now = Date.now(),

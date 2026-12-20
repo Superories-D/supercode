@@ -65,7 +65,7 @@ it("restores a real JSONL completion after a lost cleanup acknowledgement withou
  }finally{await restored?.shutdown();await original.shutdown();await fs.rm(root,{recursive:true,force:true});}
 },15000);
 it.each([false, true])(
-  "real JSONL processes confirm shutdown before same-thread quota relay (missing interrupt event: %s)",
+  "real JSONL processes confirm shutdown before explicit same-thread quota resume (missing interrupt event: %s)",
   async (missingEvent) => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), "relay-integration-"));
     const store = new Store(root);
@@ -121,12 +121,12 @@ it.each([false, true])(
         approvalPolicy: "on-request",
         sandbox: "workspaceWrite",
       });
-      await vi.waitFor(() => expect(job.rotations).toBe(1), {
+      await vi.waitFor(() => expect(job.state).toBe("paused"), {
         timeout: missingEvent ? 30000 : 5000,
         interval: 10,
       });
       await (scheduler as any).currentRun;
-      expect(job.state).toBe("queued");
+      expect(job.rotations).toBe(0);
       expect(job.threadId).toBe("synthetic-thread");
       const firstRun = JSON.parse(
         (
@@ -138,6 +138,9 @@ it.each([false, true])(
       );
       expect(() => process.kill(firstRun.pid, 0)).toThrow();
       expect(job.recoveryRequired).not.toBe(true);
+      await (scheduler as any).tick();
+      expect(job.state).toBe("paused");
+      await scheduler.control(job.id, "resume");
       await (scheduler as any).tick();
       await vi.waitFor(() => expect(job.state).toBe("completed"), {
         timeout: 5000,
@@ -299,7 +302,7 @@ it("hands off an existing rollout and drives the real worker to completion with 
   }
 }, 15000);
 
-it("preserves a nested agent graph and Goal accounting through subprocess quota relay and child continuation", async () => {
+it("preserves a nested agent graph and Goal accounting through a quota pause, manual resume and child continuation", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "relay-nested-"));
   const store = new Store(root);
   store.data.settings.cliPath = "fixture-agents";
@@ -375,11 +378,14 @@ it("preserves a nested agent graph and Goal accounting through subprocess quota 
         .map((line) => JSON.parse(line));
     const originalPid = (await journal())[0].pid;
     await fs.writeFile(path.join(home, "exhaust-nested"), "");
-    await wait(() => expect(job.rotations).toBe(1));
+    await wait(() => expect(job.state).toBe("paused"));
     await (scheduler as any).currentRun;
-    expect(job.state).toBe("queued");
+    expect(job.rotations).toBe(0);
     expect(job.goalResumeAfterQuota).toBe(true);
     expect(() => process.kill(originalPid, 0)).toThrow();
+    await (scheduler as any).tick();
+    expect(job.state).toBe("paused");
+    await scheduler.control(job.id, "resume");
     await (scheduler as any).tick();
     await wait(() => expect(job.state).toBe("running"));
     expect(job.accountId).toBe("b");

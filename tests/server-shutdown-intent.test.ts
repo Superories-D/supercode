@@ -34,7 +34,9 @@ it.skipIf(process.platform!=="linux")("preserves an active Goal and an authorize
  const f=await fixture();
  try{
   const job=await f.runtime.scheduler.add({title:"Restart Goal",prompt:"Work",cwd:f.workspace,mode:"cli",model:"",effort:"",bucket:"codex",sandbox:"workspaceWrite",approvalPolicy:"on-request",interactive:true});await f.runtime.scheduler.dispatch(false);await(f.runtime.scheduler as any).tick();await vi.waitFor(()=>expect(f.peers[0]?.started).toBe(true));
-  job.goal={threadId:job.threadId!,status:"active"} as any;job.controlRevision=7;await f.runtime.scheduler.dispatch(true);await f.runtime.close();expect(f.peers[0].operation).not.toHaveBeenCalled();expect(job.goal?.status).toBe("active");expect(job.controlRevision).toBe(7);expect(job.stopIntent).toBeUndefined();
+  const now = Date.now();
+  job.goal = { threadId: job.threadId!, status: "active", objective: "Finish work", tokenBudget: null, tokensUsed: 0, timeUsedSeconds: 0, createdAt: now, updatedAt: now };
+  job.controlRevision=7;await f.runtime.scheduler.dispatch(true);await f.runtime.close();expect(f.peers[0].operation).not.toHaveBeenCalled();expect(job.goal?.status).toBe("active");expect(job.controlRevision).toBe(7);expect(job.stopIntent).toBeUndefined();
   await f.reopen();const restored=f.runtime.store.data.jobs[0];expect(restored.goal?.status).toBe("active");expect(restored.goalStartRequested).toBe(true);
   await f.runtime.command("chat.confirmedSubmit",{requestId:randomUUID(),controlRevision:7,input:{id:restored.id,text:"Original deferred input",attachments:[],action:"queue"}});expect(restored.messageReceipts).toHaveLength(1);expect(restored.queuedMessages?.map(message=>message.text)).toEqual(["Original deferred input"]);
   await f.runtime.scheduler.dispatch(false);await(f.runtime.scheduler as any).tick();await vi.waitFor(()=>expect(f.peers[1]?.started).toBe(true));expect(f.peers[1].requested).toBe(true);expect(f.peers[1].ctx.job.threadId).toBe("server-thread");expect(f.peers[1].ctx.job.goal?.status).toBe("active");

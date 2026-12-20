@@ -11,6 +11,16 @@ jobs:
   verify:
     runs-on: windows-latest
     steps:
+      # A short Windows TEMP alias can look like a redirected workspace to the path guards.
+      - name: Use a canonical path for temporary workspaces
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "supercode-tests"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $full = node -e "console.log(require('node:fs').realpathSync.native(process.argv[1]))" $dir
+          if ($LASTEXITCODE -ne 0 -or !$full) { throw 'Could not resolve the temporary directory' }
+          "TEMP=$full" >> $env:GITHUB_ENV
+          "TMP=$full" >> $env:GITHUB_ENV
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
